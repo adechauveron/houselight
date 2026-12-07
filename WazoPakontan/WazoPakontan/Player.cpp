@@ -8,3 +8,13 @@ Player::Player()
 void Player::ChangeWeapon()
 {
 }
+
+void Player::MovePlayer()
+{
+	Move();
+}
+
+void Player::ShootPlayer()
+{
+	Shoot();
+}

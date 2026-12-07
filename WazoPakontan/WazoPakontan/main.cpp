@@ -1,10 +1,7 @@
 #include "Utilities.h"
 
-
-constexpr int largeur = 800;
-constexpr int hauteur = 450;
-
-
+constexpr int largeur = 1600;
+constexpr int hauteur = 900;
 
 bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
@@ -16,8 +13,23 @@ bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
 }
 
 int jouer(SDL_Renderer* rendu) {
-    std::array<Calque, 1> plans{ {
-        {"wazo.jfif", 0.25}
+    std::array<Calque, 16> plans{ {
+        {"skycolor.png", 0.10},
+        {"skycloud.png", 0.15},
+        {"watercolor.png", 0.15 },
+        {"reflectcloud.png", 0.15},
+        {"reflecteiffeltower.png", 0.35},
+        {"reflectbuilding.png", 0.40 },
+        {"reflectriverbank.png", 0.50},
+        {"backhill.png", 0.15 },
+        {"backbuilding3.png", 0.17},
+        {"backbuilding2.png", 0.20},
+        {"backbuilding1.png", 0.23},
+        {"eifeltower.png", 0.35 },
+        {"riversidebuilding.png", 0.40 },
+        {"riverbankwithpeople.png", 0.50 },
+        {"barge river.png", 1.75 },
+        {"frontforest.png", 1.0},
     } };
     const char* base = SDL_GetBasePath();
     if (!base) {
@@ -72,7 +84,7 @@ int main(int, char**) {
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
     if (!SDL_CreateWindowAndRenderer("Parallaxe - fleches gauche / droite",
-        largeur, hauteur, 0, &fenetre, &rendu)) {
+        largeur, hauteur, SDL_WINDOW_RESIZABLE, &fenetre, &rendu)) {
         SDL_Log("Fenetre : %s", SDL_GetError());
         SDL_Quit();
         return 1;
