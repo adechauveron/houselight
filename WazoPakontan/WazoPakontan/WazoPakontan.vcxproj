@@ -134,7 +134,9 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
   <ItemGroup>
     <ClCompile Include="Affichage.cpp" />
     <ClCompile Include="Ennemies.cpp" />
+    <ClCompile Include="Entity.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Levels.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menus.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -142,7 +144,9 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
   <ItemGroup>
     <ClInclude Include="Affichage.h" />
     <ClInclude Include="Ennemies.h" />
+    <ClInclude Include="Entity.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="Levels.h" />
     <ClInclude Include="Menus.h" />
     <ClInclude Include="Player.h" />
   </ItemGroup>

@@ -1,40 +1,53 @@
 #include "Entity.h"
 
-void Entity::GetLife()
+Entity::Entity()
 {
+	std::cout << "Entity construite\n";
+}
+int Entity::GetLife()
+{
+	return life;
 }
 
-void Entity::GetDamage()
+int Entity::GetDamage()
 {
+	return damage;
 }
 
-void Entity::GetPosition()
+float Entity::GetPosition()
 {
+	return x, y, w, h;
 }
 
-int Entity::SetLife()
+void Entity::SetLife(int health)
 {
-	return 0;
+	life = health;
 }
 
-int Entity::SetDamage()
+void Entity::SetDamage(int hurt)
 {
-	return 0;
+	damage = hurt;
 }
 
-float Entity::SetPosition()
+void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 {
-	return 0.0f;
+	x = coordx;
+	y = coordy;
+	w = coordw;
+	h = coordh;
 }
 
 void Entity::Move()
 {
+	GetPosition();
 }
 
 void Entity::Shoot()
 {
+	GetDamage();
 }
 
-void Entity::Kill()
+bool Entity::Kill()
 {
+	return life < 0;
 }
