@@ -8,6 +8,6 @@
 
 struct Calque {
     const char* fichier;
-    double facteur;
+    double facteur = 0.0;
     SDL_Texture* texture = nullptr;
 };
