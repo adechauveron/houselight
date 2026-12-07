@@ -1,18 +1,10 @@
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-#include <SDL3_image/SDL_image.h>
-#include <array>
-#include <cmath>
-#include <string>
+#include "Utilities.h"
+
 
 constexpr int largeur = 800;
 constexpr int hauteur = 450;
 
-struct Calque {
-    const char* fichier;
-    double facteur;
-    SDL_Texture* texture = nullptr;
-};
+
 
 bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
