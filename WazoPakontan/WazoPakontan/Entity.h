@@ -1,14 +1,17 @@
 #pragma once
 #include <iostream>
+#include "Utilities.h"
 
 class Entity
 {
+protected:
 	int life = 1;
 	int damage = 1;
 	float x = 0;
 	float y = 0;
 	float w = 0;
 	float h = 0;
+	Calque sprite;
 
 public:
 	Entity();

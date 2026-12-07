@@ -1,4 +1,5 @@
 #include "Utilities.h"
+#include <SDL3/SDL_main.h>
 
 constexpr int largeur = 1600;
 constexpr int hauteur = 900;
