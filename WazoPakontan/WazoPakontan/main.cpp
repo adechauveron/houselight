@@ -95,7 +95,7 @@ int main(int, char**) {
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
     const int resultat = jouer(rendu);
 
-    SDL_DestroyRenderer(rendu); // Libère aussi toutes les textures associées.
+    SDL_DestroyRenderer(rendu); // Libï¿½re aussi toutes les textures associï¿½es.
     SDL_DestroyWindow(fenetre);
     SDL_Quit();
     return resultat;
