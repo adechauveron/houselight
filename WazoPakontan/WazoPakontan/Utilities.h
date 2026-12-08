@@ -5,9 +5,13 @@
 #include <cmath>
 #include <string>
 #include <vector>
+#include <algorithm>
+#include <iostream>
 
 struct Calque {
-    const char* fichier;
-    double facteur;
+    const char* fichier ="";
+    double facteur = 0.0;
     SDL_Texture* texture = nullptr;
 };
+
+bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
