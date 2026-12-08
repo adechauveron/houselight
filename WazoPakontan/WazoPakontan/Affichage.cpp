@@ -1,6 +1,6 @@
 #include "Affichage.h"
 
-bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
+static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
     if (decalage < 0) decalage += largeur;
     SDL_FRect destination{ static_cast<float>(-decalage), 0, largeur, hauteur };
@@ -9,7 +9,6 @@ bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
 }
 
-// A move dans game quand on aura un personnage qui marche
 int parallax(SDL_Renderer* rendu) {
     Calques plans{ {
         {"Background/skycolor.png", 0.10f},
