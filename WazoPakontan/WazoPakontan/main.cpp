@@ -29,7 +29,7 @@ int main(int, char**) {
     const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
     player.MovePlayer(dt,dx,dy);
-    const int resultat = parallax(rendu);
+    const int resultat = gameLoopRender(rendu);
 
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);

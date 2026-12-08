@@ -9,8 +9,8 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
     return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
 }
 
-int parallax(SDL_Renderer* rendu) {
-    Calques plans{ {
+bool loadFiles(SDL_Renderer* rendu, Calques& plans) {
+    plans = Calques{ {
         {"Background/skycolor.png", 0.10f},
         {"Background/skycloud.png", 0.15f},
         {"Background/watercolor.png", 0.15f},
@@ -31,35 +31,55 @@ int parallax(SDL_Renderer* rendu) {
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
-        return 1;
+        return false;
     }
     for (auto& plan : plans) {
         const std::string chemin = std::string(base) + "assets/" + plan.fichier;
         plan.texture = IMG_LoadTexture(rendu, chemin.c_str());
         if (!plan.texture) {
             SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
-            return 1;
+            return false;
         }
     }
+    return true;
+}
+
+bool render(SDL_Renderer* rendu, const Calques& plans, double cameraX) {
+    if (!SDL_RenderClear(rendu)) return false;
+    for (const auto& plan : plans) {
+        if (!dessinerCalque(rendu, plan, cameraX)) return false;
+    }
+    return SDL_RenderPresent(rendu);
+}
+
+void parallax(double& cameraX, double secondes) {
+    cameraX += 200 * secondes;
+}
+
+int gameLoopRender(SDL_Renderer* rendu) {
+    Calques plans;
+    if (!loadFiles(rendu, plans)) return 1;
 
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();
+
     for (;;) {
-        // Delta time + scroll
+        // Events
+        SDL_Event e;
+        while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_EVENT_QUIT ||
+                (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+                return 0;
+        }
+
+        // Delta time
         const Uint64 maintenant = SDL_GetTicksNS();
         const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
         precedent = maintenant;
-        cameraX += 200 * secondes;
 
-        if (!SDL_RenderClear(rendu)) break;
-        bool dessinOK = true;
-        for (const auto& plan : plans) {
-            if (!dessinerCalque(rendu, plan, cameraX)) {
-                dessinOK = false;
-                break;
-            }
-        }
-        if (!dessinOK || !SDL_RenderPresent(rendu)) break;
+        // Movement + draw
+        parallax(cameraX, secondes);
+        if (!render(rendu, plans, cameraX)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
