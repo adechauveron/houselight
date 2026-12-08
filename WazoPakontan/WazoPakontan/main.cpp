@@ -84,12 +84,20 @@ int main(int, char**) {
     }
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
-    if (!SDL_CreateWindowAndRenderer("Parallaxe - fleches gauche / droite",
-        largeur, hauteur, SDL_WINDOW_RESIZABLE, &fenetre, &rendu)) {
+    if (!SDL_CreateWindowAndRenderer("Wazo Pakontan",
+        largeur, hauteur, 0, &fenetre, &rendu)) {
         SDL_Log("Fenetre : %s", SDL_GetError());
         SDL_Quit();
         return 1;
     }
+    SDL_Event e;
+    while (SDL_PollEvent(&e)) {
+        if (e.type == SDL_EVENT_QUIT ||
+            (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+            return 0;
+    }
+    const int resultat = parallax(rendu);
+    SDL_DestroyRenderer(rendu); // Destructeur de textures
     const bool* touches = SDL_GetKeyboardState(nullptr);
     const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
