@@ -36,7 +36,7 @@ void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 	w = coordw;
 	h = coordh;
 }
-void Entity::Move(double secondes, int dx, int dy)
+void Entity::Move(SDL_FRect carre,double secondes, int dx, int dy)
 {
 	GetPosition();
 	const double norme = std::hypot(dx, dy);

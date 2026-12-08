@@ -11,6 +11,7 @@ void Player::ChangeWeapon()
 
 void Player::MovePlayer(float secondes, int dx, int dy)
 {
+	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
 	double reserve = 0;
 	constexpr double pas = 1.0 / 120.0;
 	const Uint64 maintenant = SDL_GetTicksNS();
@@ -23,7 +24,7 @@ void Player::MovePlayer(float secondes, int dx, int dy)
 	
 
 	while (reserve >= pas) {
-		Move(pas, dx, dy);
+		Move(carre,pas, dx, dy);
 		reserve -= pas;
 	}
 }
