@@ -17,3 +17,15 @@ void Ennemies::ShootEnnemies(Projectile& bullet)
 {
 	Shoot(bullet);
 }
+
+//Si Ennemis tués ou en bord de map TEMPORAIRE
+void Ennemies::UpdateEnnemies(Ennemies ennemy)
+{
+	Kill();
+
+	if (ennemy.x == 0.0f || ennemy.y == 0.0f)
+	{
+		ennemy.life = 0;
+		Kill();
+	}
+}
