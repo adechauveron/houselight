@@ -1,0 +1,37 @@
+#pragma once
+#include <iostream>
+#include "Utilities.h"
+#include "Projectile.h"
+
+class Entity
+{
+protected:
+
+	int life = 1;
+	Projectile bullet;
+	float x = 0;
+	float y = 0;
+	float w = 0;
+	float h = 0;
+	Calque sprite;
+
+public:
+	Entity();
+	virtual ~Entity() { std::cout << "Entity detruite\n"; }
+
+	//Getters
+	int GetLife();
+	int GetDamage();
+	float GetPosition();
+
+	//Setters
+	void SetLife(int health);
+	void SetDamage(int hurt);
+	void SetPosition(float coordx, float coordy, float coordw, float coordh);
+
+	//Fonctions utiles
+	void Move(double secondes, int dx, int dy);
+	void Shoot(Projectile& bullet);
+	bool Kill();
+};
+
