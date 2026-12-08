@@ -34,4 +34,3 @@ public:
 	void Shoot(Projectile& bullet);
 	bool Kill();
 };
-
