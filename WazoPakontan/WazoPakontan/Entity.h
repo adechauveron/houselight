@@ -30,7 +30,7 @@ public:
 	void SetPosition(float coordx, float coordy, float coordw, float coordh);
 
 	//Fonctions utiles
-	void Move();
+	void Move(double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
 };

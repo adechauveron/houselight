@@ -36,11 +36,16 @@ void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 	w = coordw;
 	h = coordh;
 }
-
-void Entity::Move()
+void Entity::Move(double secondes, int dx, int dy)
 {
 	GetPosition();
+	const double norme = std::hypot(dx, dy);
+	if (norme > 0) {
+		x = x * 190 * secondes;
+		y = y * 190 * secondes;
+	}
 }
+
 
 void Entity::Shoot(Projectile& bullet)
 {

@@ -8,7 +8,7 @@ public:
 	virtual ~Player() { std::cout << "Player detruite\n"; }
 	
 	void ChangeWeapon();
-	void MovePlayer();
-	void ShootPlayer();
+	void MovePlayer(float secondes, int dx, int dy);
+	void ShootPlayer(Projectile& bullet);
 };
 

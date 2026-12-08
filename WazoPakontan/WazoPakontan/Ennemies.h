@@ -8,6 +8,6 @@ public:
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
 	void MoveEnnemies();
-	void ShootEnnemies();
+	void ShootEnnemies(Projectile& bullet);
 };
 

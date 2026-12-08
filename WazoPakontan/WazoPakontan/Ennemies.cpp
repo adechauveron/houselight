@@ -10,7 +10,7 @@ void Ennemies::MoveEnnemies()
 	Move();
 }
 
-void Ennemies::ShootEnnemies()
+void Ennemies::ShootEnnemies(Projectile& bullet)
 {
-	Shoot();
+	Shoot(bullet);
 }
