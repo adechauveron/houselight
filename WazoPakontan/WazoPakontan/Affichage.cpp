@@ -9,6 +9,7 @@ bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
 }
 
+// A move dans game quand on aura un personnage qui marche
 int parallax(SDL_Renderer* rendu) {
     Calques plans{ {
         {"skycolor.png", 0.10f},
