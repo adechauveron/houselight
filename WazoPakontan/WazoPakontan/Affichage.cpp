@@ -42,8 +42,12 @@ bool dessiner(SDL_Renderer* r, Calques& plans) {
         while (plan.x <= -l) plan.x += l;
     }
 
-    if (!SDL_SetRenderDrawColor(r, 0, 0, 0, 255) || !SDL_RenderClear(r)) return false;
+    if (!SDL_SetRenderDrawColor(r, 0, 0, 0, 255) || !SDL_RenderClear(r)) {
+        return false;
+    }
     for (const auto& plan : plans)
-        if (!dessinerCalque(r, plan)) return false;
+        if (!dessinerCalque(r, plan)) {
+            return false;
+        }
     return SDL_RenderPresent(r);
 }
