@@ -12,22 +12,22 @@ bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
 // A move dans game quand on aura un personnage qui marche
 int parallax(SDL_Renderer* rendu) {
     Calques plans{ {
-        {"skycolor.png", 0.10f},
-        {"skycloud.png", 0.15f},
-        {"watercolor.png", 0.15f},
-        {"reflectcloud.png", 0.15f},
-        {"reflecteiffeltower.png", 0.35f},
-        {"reflectbuilding.png", 0.40f},
-        {"reflectriverbank.png", 0.50f},
-        {"backhill.png", 0.15f},
-        {"backbuilding3.png", 0.17f},
-        {"backbuilding2.png", 0.20f},
-        {"backbuilding1.png", 0.23f},
-        {"eifeltower.png", 0.35f},
-        {"riversidebuilding.png", 0.40f},
-        {"riverbankwithpeople.png", 0.50f},
-        {"barge river.png", 1.75f},
-        {"frontforest.png", 3.0f},
+        {"Background/skycolor.png", 0.10f},
+        {"Background/skycloud.png", 0.15f},
+        {"Background/watercolor.png", 0.15f},
+        {"Background/reflectcloud.png", 0.15f},
+        {"Background/reflecteiffeltower.png", 0.35f},
+        {"Background/reflectbuilding.png", 0.40f},
+        {"Background/reflectriverbank.png", 0.50f},
+        {"Background/backhill.png", 0.15f},
+        {"Background/backbuilding3.png", 0.17f},
+        {"Background/backbuilding2.png", 0.20f},
+        {"Background/backbuilding1.png", 0.23f},
+        {"Background/eifeltower.png", 0.35f},
+        {"Background/riversidebuilding.png", 0.40f},
+        {"Background/riverbankwithpeople.png", 0.50f},
+        {"Background/barge river.png", 1.75f},
+        {"Background/frontforest.png", 3.0f},
     } };
     const char* base = SDL_GetBasePath();
     if (!base) {
