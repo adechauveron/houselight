@@ -25,8 +25,13 @@ public:
 	void SetPosition(float coordx, float coordy, float coordw, float coordh);
 
 	//Fonctions utiles
+<<<<<<< Updated upstream
 	void Move();
 	void Shoot();
+=======
+	void Move(double secondes, int dx, int dy);
+	void Shoot(Projectile& bullet);
+>>>>>>> Stashed changes
 	bool Kill();
 };
 

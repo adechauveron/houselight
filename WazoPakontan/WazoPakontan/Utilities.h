@@ -5,6 +5,12 @@
 #include <array>
 #include <cmath>
 #include <string>
+<<<<<<< Updated upstream
+=======
+#include <vector>
+#include <algorithm>
+#include <iostream>
+>>>>>>> Stashed changes
 
 struct Calque {
     const char* fichier;
