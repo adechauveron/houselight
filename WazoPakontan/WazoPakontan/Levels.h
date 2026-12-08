@@ -13,8 +13,11 @@ class Levels
 	Player pigeon;
 	std::array <Ennemies, enmnb> Société = {};
 	std::string id;
-	std::array<std::string, lvlnb> Levels = {};
+	std::array<std::string, lvlnb> levels = {};
 
+public:
+	Levels();
+	virtual ~Levels() { std::cout << "Player detruite\n"; }
 
 	void SpawnEnnemies();
 	void Wave();

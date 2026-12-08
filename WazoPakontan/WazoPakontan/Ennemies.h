@@ -7,7 +7,7 @@ public:
 	Ennemies();
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
-	void MoveEnnemies();
+	void MoveEnnemies(double secondes, int dx, int dy);
 	void ShootEnnemies(Projectile& bullet);
 };
 

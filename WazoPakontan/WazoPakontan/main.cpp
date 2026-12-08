@@ -90,7 +90,11 @@ int main(int, char**) {
         SDL_Quit();
         return 1;
     }
+    const bool* touches = SDL_GetKeyboardState(nullptr);
+    const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+    const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
     const int resultat = jouer(rendu);
+
     SDL_DestroyRenderer(rendu); // Libère aussi toutes les textures associées.
     SDL_DestroyWindow(fenetre);
     SDL_Quit();

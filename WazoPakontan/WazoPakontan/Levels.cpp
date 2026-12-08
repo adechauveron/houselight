@@ -1,5 +1,9 @@
 #include "Levels.h"
 
+Levels::Levels()
+{
+}
+
 void Levels::SpawnEnnemies()
 {
 	if (current_level != 3)
@@ -30,7 +34,7 @@ void Levels::LoadLevels()
 	id;
 	for (int i = 0; i < lvlnb; i++)
 	{
-		Levels[i] = id;
+		levels[i] = id;
 	}
 }
 
