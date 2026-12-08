@@ -27,7 +27,7 @@ int parallax(SDL_Renderer* rendu) {
         {"riversidebuilding.png", 0.40f},
         {"riverbankwithpeople.png", 0.50f},
         {"barge river.png", 1.75f},
-        {"frontforest.png", 1.0f},
+        {"frontforest.png", 3.0f},
     } };
     const char* base = SDL_GetBasePath();
     if (!base) {
