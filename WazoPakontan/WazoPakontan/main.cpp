@@ -1,7 +1,7 @@
 #include "Utilities.h"
 #include "Affichage.h"
 #include <SDL3/SDL_main.h>
-
+#include "Player.h"
 
 int main(int, char**) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -21,11 +21,14 @@ int main(int, char**) {
         if (e.type == SDL_EVENT_QUIT ||
             (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
             return 0;
+        
     }
-    
+    Player player;
     const bool* touches = SDL_GetKeyboardState(nullptr);
+    float dt = 1.0f;
     const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+    player.MovePlayer(dt,dx,dy);
     const int resultat = parallax(rendu);
 
     SDL_DestroyRenderer(rendu); // Destructeur de textures

@@ -5,9 +5,9 @@ Ennemies::Ennemies()
 	std::cout << "Ennemies construite\n";
 }
 
-void Ennemies::MoveEnnemies(double secondes, int dx, int dy)
+void Ennemies::MoveEnnemies(SDL_FRect carre,double secondes, int dx, int dy)
 {
-	Move(secondes, dx, dy);
+	Move(carre,secondes, dx, dy);
 }
 
 void Ennemies::ShootEnnemies(Projectile& bullet)
