@@ -46,12 +46,8 @@ void Entity::Move(double secondes, int dx, int dy)
 	}
 }
 
-<<<<<<< Updated upstream
-void Entity::Shoot()
-=======
 
 void Entity::Shoot(Projectile& bullet)
->>>>>>> Stashed changes
 {
 	GetDamage();
 }
