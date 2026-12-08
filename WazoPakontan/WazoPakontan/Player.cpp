@@ -5,10 +5,13 @@ Player::Player()
 	std::cout << "Player construite\n";
 }
 
+//Déjà une arme ce sera bien
 void Player::ChangeWeapon()
 {
 }
 
+
+//Utilise la fonction commune mais le dx et le dy viennent des touches du clavier
 void Player::MovePlayer(float secondes, int dx, int dy)
 {
 	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
@@ -29,6 +32,7 @@ void Player::MovePlayer(float secondes, int dx, int dy)
 	}
 }
 
+//Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
 void Player::ShootPlayer(Projectile& bullet)
 {
 	Shoot(bullet);
