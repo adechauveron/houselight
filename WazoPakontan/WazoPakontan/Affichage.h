@@ -2,8 +2,8 @@
 #include "Utilities.h" 
 #include <SDL3/SDL.h>
 
-inline constexpr int largeur = 1600;
-inline constexpr int hauteur = 900;
+inline constexpr int largeur = 1500;
+inline constexpr int hauteur = 800;
 
 using Calques = std::array<Calque, 16>;
 
