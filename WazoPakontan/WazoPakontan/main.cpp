@@ -24,11 +24,12 @@ int main(int, char**) {
         
     }
     Player player;
+    int index=0;
     const bool* touches = SDL_GetKeyboardState(nullptr);
     float dt = 1.0f;
     const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-    player.MovePlayer(dt,dx,dy);
+    player.MovePlayer(dt,index,dx,dy);
     const int resultat = gameLoopRender(rendu);
 
     SDL_DestroyRenderer(rendu); // Destructeur de textures

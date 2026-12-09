@@ -1,5 +1,6 @@
 #pragma once
 #include "Entity.h"
+#include "Projectile.h"
 
 class Ennemies:public Entity
 {
@@ -10,8 +11,10 @@ public:
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
 	//Fonctions Utiles
-	void MoveEnnemies(SDL_FRect carre,double secondes, int dx, int dy);
+	void MoveEnnemies(SDL_FRect carre,int index, double secondes, int dx, int dy);
+	/*
 	void ShootEnnemies(Projectile& bullet);
+	*/
 	void UpdateEnnemies(Ennemies ennemy);
 };
 

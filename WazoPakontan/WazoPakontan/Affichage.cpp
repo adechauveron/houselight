@@ -9,7 +9,14 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
     return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
 }
 
-bool loadFiles(SDL_Renderer* rendu, Calques& plans) {
+static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
+    SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
+    if (!SDL_RenderRect(rendu, &destination)) return false;
+    destination.x += largeur;
+    return SDL_RenderRect(rendu, &destination);
+}
+
+bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
     plans = Calques{ {
         {"Background/skycolor.png", 0.10f},
         {"Background/skycloud.png", 0.15f},
@@ -28,6 +35,8 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans) {
         {"Background/barge river.png", 1.75f},
         {"Background/frontforest.png", 3.0f},
     } };
+    Entity johnplaytest;
+    entity.push_back(johnplaytest);
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
@@ -44,10 +53,14 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans) {
     return true;
 }
 
-bool render(SDL_Renderer* rendu, const Calques& plans, double cameraX) {
+bool render(SDL_Renderer* rendu, const Calques& plans,Entities& entity, double cameraX) {
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
         if (!dessinerCalque(rendu, plan, cameraX)) return false;
+    }
+    SDL_SetRenderDrawColor(rendu, 152, 67, 42, 255);
+    for (auto& entities : entity) {
+        if (!dessinerEntity(rendu, entities)) return false;
     }
     return SDL_RenderPresent(rendu);
 }
@@ -58,7 +71,8 @@ void parallax(double& cameraX, double secondes) {
 
 int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
-    if (!loadFiles(rendu, plans)) return 1;
+    Entities entity;
+    if (!loadFiles(rendu, plans,entity)) return 1;
 
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();
@@ -68,7 +82,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT ||
-                (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+               (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
                 return 0;
         }
 
@@ -79,7 +93,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
 
         // Movement + draw
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, cameraX)) break;
+        if (!render(rendu, plans, entity, cameraX)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
