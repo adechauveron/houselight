@@ -3,6 +3,7 @@
 Entity::Entity()
 {
 	std::cout << "Entity construite\n";
+	SetTexture(nullptr, "Pigeon_MainChr/Pigeon idle.png");
 }
 
 //Getters
