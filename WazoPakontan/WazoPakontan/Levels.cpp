@@ -10,12 +10,12 @@ void Levels::SpawnEnnemies()
 	{
 		for (int i = 0; i < enmnb-1; i++)
 		{
-			Société[i];
+			//Société[i];
 		}
 	}
 	else
 	{
-		Société[enmnb];
+		//Société[enmnb];
 	}
 }
 
@@ -29,17 +29,16 @@ void Levels::SpawnPlayer()
 	pigeon;
 }
 
-void Levels::LoadLevels()
+void Levels::LoadLevels(std::string id)
 {
-	id;
 	for (int i = 0; i < lvlnb; i++)
 	{
 		levels[i] = id;
 	}
 }
 
-void Levels::NextLevel()
+void Levels::NextLevel(std::string id, int current_level)
 {
-	LoadLevels();
+	LoadLevels(id);
 	current_level += 1;
 }

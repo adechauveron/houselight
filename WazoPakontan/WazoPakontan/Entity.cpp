@@ -4,31 +4,36 @@ Entity::Entity()
 {
 	std::cout << "Entity construite\n";
 }
+
+//Getters
 int Entity::GetLife()
 {
 	return life;
 }
 
-int Entity::GetDamage()
+/*int Entity::GetDamage()
 {
 	return bullet.damage;
 }
-
-float Entity::GetPosition()
+*/
+float Entity::GetPosition(int index)
 {
-	return x, y, w, h;
+	float pos[4] = { x, y, w, h };
+	return pos[index];
 }
 
+//Setters
 void Entity::SetLife(int health)
 {
 	life = health;
 }
 
+/*
 void Entity::SetDamage(int hurt)
 {
 	bullet.damage = hurt;
 }
-
+*/
 void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 {
 	x = coordx;
@@ -36,22 +41,26 @@ void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 	w = coordw;
 	h = coordh;
 }
-void Entity::Move(double secondes, int dx, int dy)
+
+//Fonction de Déplacement Commune TEMPORAIRE
+void Entity::Move(SDL_FRect carre, int index,double secondes, int dx, int dy)
 {
-	GetPosition();
+	GetPosition(index);
 	const double norme = std::hypot(dx, dy);
 	if (norme > 0) {
-		x = x * 190 * secondes;
-		y = y * 190 * secondes;
+		x = x * 190.0f * secondes;
+		y = y * 190.0f * secondes;
 	}
 }
 
-
-void Entity::Shoot(Projectile& bullet)
+//Fonction de Tir Commun TEMPORAIRE
+/*void Entity::Shoot(Projectile& bullet)
 {
 	GetDamage();
 }
+*/
 
+//Peut être utilisé pour remove les ennemis de la map
 bool Entity::Kill()
 {
 	return life < 0;
