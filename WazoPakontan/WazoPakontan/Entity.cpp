@@ -13,7 +13,7 @@ int Entity::GetLife()
 
 int Entity::GetDamage()
 {
-	return bullet.damage;
+	return bullet.Damage();
 }
 
 float Entity::GetPosition(int index)
@@ -31,7 +31,7 @@ void Entity::SetLife(int health)
 
 void Entity::SetDamage(int hurt)
 {
-	bullet.damage = hurt;
+	hurt = bullet.Damage();
 }
 
 void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
