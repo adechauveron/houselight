@@ -10,9 +10,9 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 }
 
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
-    SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
-    if (!SDL_RenderRect(rendu, &destination)) return false;
-    return SDL_RenderRect(rendu, &destination);
+    SDL_FRect carre{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
+    if (!SDL_RenderRect(rendu, &carre)) return false;
+    return SDL_RenderFillRect(rendu, &carre);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
