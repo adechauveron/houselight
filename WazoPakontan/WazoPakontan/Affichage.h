@@ -1,6 +1,5 @@
 #pragma once
 #include "Utilities.h" 
-#include <SDL3/SDL.h>
 
 inline constexpr int largeur = 1500;
 inline constexpr int hauteur = 800;
@@ -10,6 +9,7 @@ using Calques = std::array<Calque, 16>;
 static bool dessinerCalque(SDL_Renderer* rendu, Calque& plans, double cameraX);
 // loads every files in different arrays (like plans for the parallax)
 // Pas sur de cette fonction
+
 bool loadFiles(SDL_Renderer* rendu, Calques& plans);
 // Calculates the parallax movement of the background based on delta time
 void parallax(double& cameraX, double secondes);

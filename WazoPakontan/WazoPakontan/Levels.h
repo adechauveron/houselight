@@ -12,8 +12,12 @@ class Levels
 	static const int enmnb = 4;
 	Player pigeon;
 	std::array <Ennemies, enmnb> Société = {};
-	std::string id;
 	std::array<std::string, lvlnb> levels = {};
+
+	struct Parser
+	{
+		std::string id;
+	};
 
 public:
 	Levels();
@@ -22,7 +26,7 @@ public:
 	void SpawnEnnemies();
 	void Wave();
 	void SpawnPlayer();
-	void LoadLevels();
-	void NextLevel();
+	void LoadLevels(std::string id);
+	void NextLevel(std::string id, int current_level);
 };
 
