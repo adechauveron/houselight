@@ -6,7 +6,7 @@
 class Entity
 {
 protected:
-
+	//Data des Entities 
 	int life = 1;
 	Projectile bullet;
 	float x = 0;
@@ -14,8 +14,10 @@ protected:
 	float w = 0;
 	float h = 0;
 	Calque sprite;
-
+	//TEMPORAIRE
+	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
 public:
+	//Constructeurs et Destructeurs
 	Entity();
 	virtual ~Entity() { std::cout << "Entity detruite\n"; }
 
@@ -30,8 +32,7 @@ public:
 	void SetPosition(float coordx, float coordy, float coordw, float coordh);
 
 	//Fonctions utiles
-	void Move(double secondes, int dx, int dy);
+	void Move(SDL_FRect carre,double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
 };
-

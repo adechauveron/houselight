@@ -5,12 +5,27 @@ Ennemies::Ennemies()
 	std::cout << "Ennemies construite\n";
 }
 
-void Ennemies::MoveEnnemies(double secondes, int dx, int dy)
+
+//Utilise la fonction commune mais le dx et le dy seront random
+void Ennemies::MoveEnnemies(SDL_FRect carre,double secondes, int dx, int dy)
 {
-	Move(secondes, dx, dy);
+	Move(carre,secondes, dx, dy);
 }
 
+//Utilise la fonction commune
 void Ennemies::ShootEnnemies(Projectile& bullet)
 {
 	Shoot(bullet);
+}
+
+//Si Ennemis tués ou en bord de map TEMPORAIRE
+void Ennemies::UpdateEnnemies(Ennemies ennemy)
+{
+	Kill();
+
+	if (ennemy.x == 0.0f || ennemy.y == 0.0f)
+	{
+		ennemy.life = 0;
+		Kill();
+	}
 }

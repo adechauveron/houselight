@@ -4,31 +4,30 @@ Entity::Entity()
 {
 	std::cout << "Entity construite\n";
 }
+
+//Getters
 int Entity::GetLife()
 {
 	return life;
 }
-
 int Entity::GetDamage()
 {
 	return bullet.damage;
 }
-
 float Entity::GetPosition()
 {
 	return x, y, w, h;
 }
 
+//Setters
 void Entity::SetLife(int health)
 {
 	life = health;
 }
-
 void Entity::SetDamage(int hurt)
 {
 	bullet.damage = hurt;
 }
-
 void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 {
 	x = coordx;
@@ -36,7 +35,9 @@ void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 	w = coordw;
 	h = coordh;
 }
-void Entity::Move(double secondes, int dx, int dy)
+
+//Fonction de Déplacement Commune TEMPORAIRE
+void Entity::Move(SDL_FRect carre,double secondes, int dx, int dy)
 {
 	GetPosition();
 	const double norme = std::hypot(dx, dy);
@@ -46,12 +47,13 @@ void Entity::Move(double secondes, int dx, int dy)
 	}
 }
 
-
+//Fonction de Tir Commun TEMPORAIRE
 void Entity::Shoot(Projectile& bullet)
 {
 	GetDamage();
 }
 
+//Peut être utilisé pour remove les ennemis de la map
 bool Entity::Kill()
 {
 	return life < 0;

@@ -10,12 +10,12 @@ void Levels::SpawnEnnemies()
 	{
 		for (int i = 0; i < enmnb-1; i++)
 		{
-			Société[i];
+			//Société[i];
 		}
 	}
 	else
 	{
-		Société[enmnb];
+		//Société[enmnb];
 	}
 }
 

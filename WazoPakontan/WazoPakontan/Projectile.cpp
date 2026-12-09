@@ -4,3 +4,45 @@ int Projectile::Damage()
 {
 	return damage;
 }
+
+void Projectile::Lancer(float x, float y)
+{
+	rect.x = x;
+	rect.y = y - rect.h / 2.0f;
+	actif = true;
+}
+
+void Projectile::MettreAJour(double secondes)
+{
+	if (!actif) return;
+	rect.x += static_cast<float>(vitesse * secondes);
+	if (rect.x >  largeur|| rect.x + rect.w < 0.0f)
+		actif = false;
+}
+
+
+
+void Tirs::Tirer(float x, float y)
+{
+	Projectile p;
+	p.Lancer(x, y);
+	projectiles.push_back(p);
+}
+
+// Renvoie true si le projectile doit etre retire de la liste
+static bool estInactif(const Projectile& p)
+{
+	return !p.actif;
+}
+
+void Tirs::MettreAJour(double secondes)
+{
+	for (auto& p : projectiles)
+		p.MettreAJour(secondes);
+
+	// On retire ceux qui sont sortis de l'ecran
+	projectiles.erase(
+		std::remove_if(projectiles.begin(), projectiles.end(), estInactif),
+		projectiles.end());
+}
+

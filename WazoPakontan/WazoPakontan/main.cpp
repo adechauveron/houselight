@@ -1,81 +1,7 @@
 #include "Utilities.h"
+#include "Affichage.h"
 #include <SDL3/SDL_main.h>
-
-constexpr int largeur = 1600;
-constexpr int hauteur = 900;
-
-bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
-    double decalage = std::fmod(cameraX * plan.facteur, largeur);
-    if (decalage < 0) decalage += largeur;
-    SDL_FRect destination{ static_cast<float>(-decalage), 0, largeur, hauteur };
-    if (!SDL_RenderTexture(rendu, plan.texture, nullptr, &destination)) return false;
-    destination.x += largeur;
-    return SDL_RenderTexture(rendu, plan.texture, nullptr, &destination);
-}
-
-int jouer(SDL_Renderer* rendu) {
-    std::array<Calque, 16> plans{ {
-        {"skycolor.png", 0.10},
-        {"skycloud.png", 0.15},
-        {"watercolor.png", 0.15 },
-        {"reflectcloud.png", 0.15},
-        {"reflecteiffeltower.png", 0.35},
-        {"reflectbuilding.png", 0.40 },
-        {"reflectriverbank.png", 0.50},
-        {"backhill.png", 0.15 },
-        {"backbuilding3.png", 0.17},
-        {"backbuilding2.png", 0.20},
-        {"backbuilding1.png", 0.23},
-        {"eifeltower.png", 0.35 },
-        {"riversidebuilding.png", 0.40 },
-        {"riverbankwithpeople.png", 0.50 },
-        {"barge river.png", 1.75 },
-        {"frontforest.png", 1.0},
-    } };
-    const char* base = SDL_GetBasePath();
-    if (!base) {
-        SDL_Log("Dossier du jeu : %s", SDL_GetError());
-        return 1;
-    }
-    for (auto& plan : plans) {
-        const std::string chemin = std::string(base) + "assets/" + plan.fichier;
-        plan.texture = IMG_LoadTexture(rendu, chemin.c_str());
-        if (!plan.texture) {
-            SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
-            return 1;
-        }
-    }
-
-    double cameraX = 0;
-    Uint64 precedent = SDL_GetTicksNS();
-    for (;;) {
-        SDL_Event e;
-        while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_EVENT_QUIT ||
-                (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
-                return 0;
-        }
-        const Uint64 maintenant = SDL_GetTicksNS();
-        const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
-        precedent = maintenant;
-        const bool* touches = SDL_GetKeyboardState(nullptr);
-        const int direction = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
-        cameraX += direction * 200.0 * secondes;
-
-        if (!SDL_RenderClear(rendu)) break;
-        bool dessinOK = true;
-        for (const auto& plan : plans) {
-            if (!dessinerCalque(rendu, plan, cameraX)) {
-                dessinOK = false;
-                break;
-            }
-        }
-        if (!dessinOK || !SDL_RenderPresent(rendu)) break;
-        SDL_Delay(8);
-    }
-    SDL_Log("Dessin : %s", SDL_GetError());
-    return 1;
-}
+#include "Player.h"
 
 int main(int, char**) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -95,15 +21,17 @@ int main(int, char**) {
         if (e.type == SDL_EVENT_QUIT ||
             (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
             return 0;
+        
     }
-    const int resultat = parallax(rendu);
-    SDL_DestroyRenderer(rendu); // Destructeur de textures
+    Player player;
     const bool* touches = SDL_GetKeyboardState(nullptr);
+    float dt = 1.0f;
     const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
     const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
-    const int resultat = jouer(rendu);
+    player.MovePlayer(dt,dx,dy);
+    const int resultat = gameLoopRender(rendu);
 
-    SDL_DestroyRenderer(rendu); // Lib�re aussi toutes les textures associ�es.
+    SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);
     SDL_Quit();
     return resultat;
