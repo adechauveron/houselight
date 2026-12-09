@@ -16,7 +16,7 @@ void Projectile::MettreAJour(double secondes)
 {
 	if (!actif) return;
 	rect.x += static_cast<float>(vitesse * secondes);
-	if (rect.x > largeur || rect.x + rect.w < 0.0f)
+	if (rect.x >  largeur|| rect.x + rect.w < 0.0f)
 		actif = false;
 }
 
