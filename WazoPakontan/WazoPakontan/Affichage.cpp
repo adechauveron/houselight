@@ -12,7 +12,6 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
     if (!SDL_RenderRect(rendu, &destination)) return false;
-    destination.x += largeur;
     return SDL_RenderRect(rendu, &destination);
 }
 
@@ -35,8 +34,11 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
         {"Background/barge river.png", 1.75f},
         {"Background/frontforest.png", 3.0f},
     } };
-    Entity johnplaytest;
-    entity.push_back(johnplaytest);
+
+    // temporaire
+    Entity john;
+    entity.push_back(john);
+
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
@@ -72,7 +74,7 @@ void parallax(double& cameraX, double secondes) {
 int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
     Entities entity;
-    if (!loadFiles(rendu, plans,entity)) return 1;
+    if (!loadFiles(rendu, plans, entity)) return 1;
 
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();

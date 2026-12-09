@@ -2,9 +2,6 @@
 #include "Utilities.h" 
 #include "Entity.h"
 
-
-inline constexpr int largeur = 1500;
-inline constexpr int hauteur = 800;
 using Calques = std::array<Calque, 16>;
 using Entities = std::vector<Entity>;
 

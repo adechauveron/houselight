@@ -14,4 +14,7 @@ struct Calque {
     SDL_Texture* texture = nullptr;
 };
 
+inline constexpr int largeur = 1500;
+inline constexpr int hauteur = 800;
+
 bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
