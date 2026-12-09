@@ -65,3 +65,37 @@ bool Entity::Kill()
 {
 	return life < 0;
 }
+
+//Sprite
+SDL_Texture* Entity::GetTexture(SDL_Renderer* rendu, const char* fichier)
+{
+	// Deja chargee avec ce fichier : on la reutilise
+	if (sprite.texture && std::string(sprite.fichier) == fichier)
+		return sprite.texture;
+
+	const char* base = SDL_GetBasePath();
+	if (!base) {
+		SDL_Log("Dossier du jeu : %s", SDL_GetError());
+		return nullptr;
+	}
+
+	const std::string chemin = std::string(base) + "assets/" + fichier;
+	SDL_Texture* texture = IMG_LoadTexture(rendu, chemin.c_str());
+	if (!texture) {
+		SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
+		return nullptr;
+	}
+
+	// On libere l'ancien sprite si on en change
+	if (sprite.texture)
+		SDL_DestroyTexture(sprite.texture);
+
+	sprite.fichier = fichier;
+	sprite.texture = texture;
+	return texture;
+}
+
+SDL_Texture* Entity::GetTexture() const
+{
+	return sprite.texture;
+}

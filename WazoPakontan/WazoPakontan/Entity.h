@@ -26,6 +26,9 @@ public:
 	/*int GetDamage();*/
 	float GetPosition(int index);
 
+	SDL_Texture* GetTexture(SDL_Renderer* rendu, const char* fichier);
+	SDL_Texture* GetTexture() const;
+
 	//Setters
 	void SetLife(int health);
 	/*void SetDamage(int hurt);*/
