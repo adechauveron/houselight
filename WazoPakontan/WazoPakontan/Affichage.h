@@ -7,7 +7,7 @@ inline constexpr int hauteur = 800;
 
 using Calques = std::array<Calque, 16>;
 
-static bool dessinerCalque(SDL_Renderer* rendu, Calques& plans, double cameraX);
+static bool dessinerCalque(SDL_Renderer* rendu, Calque& plans, double cameraX);
 // loads every files in different arrays (like plans for the parallax)
 // Pas sur de cette fonction
 bool loadFiles(SDL_Renderer* rendu, Calques& plans);
