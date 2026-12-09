@@ -11,11 +11,11 @@ int Entity::GetLife()
 	return life;
 }
 
-/*int Entity::GetDamage()
+int Entity::GetDamage()
 {
 	return bullet.damage;
 }
-*/
+
 float Entity::GetPosition(int index)
 {
 	float pos[4] = { x, y, w, h };
@@ -28,12 +28,12 @@ void Entity::SetLife(int health)
 	life = health;
 }
 
-/*
+
 void Entity::SetDamage(int hurt)
 {
 	bullet.damage = hurt;
 }
-*/
+
 void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 {
 	x = coordx;
@@ -54,11 +54,11 @@ void Entity::Move(SDL_FRect carre, int index,double secondes, int dx, int dy)
 }
 
 //Fonction de Tir Commun TEMPORAIRE
-/*void Entity::Shoot(Projectile& bullet)
+void Entity::Shoot(Projectile& bullet)
 {
 	GetDamage();
 }
-*/
+
 
 //Peut être utilisé pour remove les ennemis de la map
 bool Entity::Kill()

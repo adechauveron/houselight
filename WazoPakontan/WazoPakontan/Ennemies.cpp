@@ -13,12 +13,12 @@ void Ennemies::MoveEnnemies(SDL_FRect carre,int index, double secondes, int dx, 
 }
 
 //Utilise la fonction commune
-/*
+
 void Ennemies::ShootEnnemies(Projectile& bullet)
 {
 	Shoot(bullet);
 }
-*/
+
 //Si Ennemis tués ou en bord de map TEMPORAIRE
 void Ennemies::UpdateEnnemies(Ennemies ennemy)
 {
