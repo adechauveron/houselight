@@ -37,6 +37,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
 
     // temporaire
     Entity john;
+    john.SetPosition(368.0f, 268.0f, 64.0f, 64.0f);
     entity.push_back(john);
 
     const char* base = SDL_GetBasePath();
