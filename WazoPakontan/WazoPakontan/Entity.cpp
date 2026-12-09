@@ -67,7 +67,7 @@ bool Entity::Kill()
 }
 
 //Sprite
-SDL_Texture* Entity::GetTexture(SDL_Renderer* rendu, const char* fichier)
+SDL_Texture* Entity::SetTexture(SDL_Renderer* rendu, const char* fichier)
 {
 	// Deja chargee avec ce fichier : on la reutilise
 	if (sprite.texture && std::string(sprite.fichier) == fichier)
