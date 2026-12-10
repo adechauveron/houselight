@@ -24,25 +24,35 @@ void Projectile::MettreAJour(double secondes)
 
 void Tirs::Tirer(float x, float y)
 {
-	Projectile p;
-	p.Lancer(x, y);
-	projectiles.push_back(p);
+	Projectile baguette;
+	baguette.Lancer(x, y);
+	projectiles.push_back(baguette);
 }
 
 // Renvoie true si le projectile doit etre retire de la liste
-static bool estInactif(const Projectile& p)
+static bool estInactif(const Projectile& baguette)
 {
-	return !p.actif;
+	return !baguette.actif;
 }
 
 void Tirs::MettreAJour(double secondes)
 {
-	for (auto& p : projectiles)
-		p.MettreAJour(secondes);
+	for (auto& baguette : projectiles)
+		baguette.MettreAJour(secondes);
 
-	// On retire ceux qui sont sortis de l'ecran
-	projectiles.erase(
-		std::remove_if(projectiles.begin(), projectiles.end(), estInactif),
-		projectiles.end());
+	// On retire ceux qui sont sortis de l'ecran == estInactif 
+	projectiles.erase(std::remove_if(projectiles.begin(), projectiles.end(), estInactif),projectiles.end());
+}
+
+bool Tirs::DessinerProjectile(SDL_Renderer* rendu) const
+{
+	if (projectiles.empty()) return true;
+
+	SDL_SetRenderDrawColor(rendu, 255, 230, 0, 255); // jaune
+	for (const auto& baguette : projectiles)
+	{
+		if (!SDL_RenderFillRect(rendu, &baguette.rect)) return false;
+	}
+	return true;
 }
 
