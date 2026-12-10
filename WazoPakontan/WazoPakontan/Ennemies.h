@@ -28,3 +28,8 @@ class mob2 :public Ennemies
 {
 
 };
+
+class mob3 :public Ennemies
+{
+
+};
