@@ -9,11 +9,6 @@ public:
 	//Fonctions Utiles
 	void ChangeWeapon();
 	void MovePlayer(double secondes, int dx, int dy);
-	/*
-		void ShootPlayer(Projectile& bullet);
-	*/
-	void MovePlayer(float secondes,int index, int dx, int dy);
 	void ShootPlayer(Projectile& bullet);
-
 };
 

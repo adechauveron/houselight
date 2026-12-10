@@ -37,8 +37,6 @@ public:
 
 	//Fonctions utiles
 	void Move(double secondes, int dx, int dy);
-	//void Shoot(Projectile& bullet);
-	void Move(SDL_FRect carre,int index,double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
 };

@@ -11,12 +11,20 @@ public:
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
 	//Fonctions Utiles
-	void MoveEnnemies(double secondes, int dx, int dy);
-	/*
-	void MoveEnnemies(SDL_FRect carre,int index, double secondes, int dx, int dy);
+	virtual void MoveEnnemies(double secondes, int dx, int dy) =0;
 
 	void ShootEnnemies(Projectile& bullet);
 
-	void UpdateEnnemies(Ennemies ennemy);
+	void UpdateEnnemies(mob badguy);
 };
 
+class mob :public Ennemies
+{
+public:
+		virtual void MoveEnnemies(double secondes, int dx, int dy) override;
+};
+
+class mob2 :public Ennemies
+{
+
+};
