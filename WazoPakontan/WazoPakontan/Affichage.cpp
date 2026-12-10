@@ -10,9 +10,12 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 }
 
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
-    SDL_FRect carre{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
-    if (!SDL_RenderRect(rendu, &carre)) return false;
-    return SDL_RenderFillRect(rendu, &carre);
+    SDL_Texture* sprite = entity.GetTexture();
+    if (!sprite) return true; // shouldnt activate but in case there is no sprite
+
+    SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1),
+                           entity.GetPosition(2), entity.GetPosition(3) };
+    return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
@@ -37,7 +40,8 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
 
     // temporaire
     Entity john;
-    john.SetPosition(368.0f, 268.0f, 64.0f, 64.0f);
+    john.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
+    if (!john.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
     entity.push_back(john);
 
     const char* base = SDL_GetBasePath();
