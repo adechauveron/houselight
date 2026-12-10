@@ -98,6 +98,16 @@ int gameLoopRender(SDL_Renderer* rendu) {
         const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
         precedent = maintenant;
 
+        //ADDED BY ALEX FOR MOVEMENT
+        // Clavier
+        const bool* touches = SDL_GetKeyboardState(nullptr);
+        const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+        const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+
+        // Movement + draw
+        entity.front().Move(secondes, dx, dy);
+        parallax(cameraX, secondes);
+
         // Movement + draw
         parallax(cameraX, secondes);
         if (!render(rendu, plans, entity, cameraX)) break;
