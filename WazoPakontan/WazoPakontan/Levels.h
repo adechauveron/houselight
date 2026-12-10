@@ -11,7 +11,7 @@ class Levels
 	static const int lvlnb = 3;
 	static const int enmnb = 4;
 	Player pigeon;
-	std::array <Ennemies, enmnb> Société = {};
+	std::vector <Ennemies> Société = {};
 	std::array<std::string, lvlnb> levels = {};
 
 	struct Parser
