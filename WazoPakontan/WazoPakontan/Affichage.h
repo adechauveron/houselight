@@ -2,6 +2,8 @@
 #include "Utilities.h" 
 #include "Entity.h"
 
+
+
 using Calques = std::array<Calque, 16>;
 using Entities = std::vector<Entity>;
 

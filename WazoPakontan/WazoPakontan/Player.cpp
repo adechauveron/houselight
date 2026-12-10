@@ -20,9 +20,8 @@ void Player::MovePlayer(double secondes, int dx, int dy)
 
 
 //Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
-/*
+
 void Player::ShootPlayer(Projectile& bullet)
 {
 	Shoot(bullet);
 }
-*/
