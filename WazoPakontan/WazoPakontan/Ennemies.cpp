@@ -7,9 +7,9 @@ Ennemies::Ennemies()
 
 
 //Utilise la fonction commune mais le dx et le dy seront random
-void Ennemies::MoveEnnemies(SDL_FRect carre,int index, double secondes, int dx, int dy)
+void Ennemies::MoveEnnemies(double secondes, int dx, int dy)
 {
-	Move(carre,index,secondes, dx, dy);
+	Move(secondes, dx, dy);
 }
 
 //Utilise la fonction commune

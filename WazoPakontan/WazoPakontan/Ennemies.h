@@ -11,6 +11,8 @@ public:
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
 	//Fonctions Utiles
+	void MoveEnnemies(double secondes, int dx, int dy);
+	/*
 	void MoveEnnemies(SDL_FRect carre,int index, double secondes, int dx, int dy);
 
 	void ShootEnnemies(Projectile& bullet);

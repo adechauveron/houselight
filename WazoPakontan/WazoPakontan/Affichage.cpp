@@ -10,10 +10,12 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 }
 
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
-    SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1), entity.GetPosition(2), entity.GetPosition(3)};
-    if (!SDL_RenderRect(rendu, &destination)) return false;
-    destination.x += largeur;
-    return SDL_RenderRect(rendu, &destination);
+    SDL_Texture* sprite = entity.GetTexture();
+    if (!sprite) return true; // shouldnt activate but in case there is no sprite
+
+    SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1),
+                           entity.GetPosition(2), entity.GetPosition(3) };
+    return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
@@ -35,8 +37,13 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
         {"Background/barge river.png", 1.75f},
         {"Background/frontforest.png", 3.0f},
     } };
-    Entity johnplaytest;
-    entity.push_back(johnplaytest);
+
+    // temporaire
+    Entity john;
+    john.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
+    if (!john.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
+    entity.push_back(john);
+
     const char* base = SDL_GetBasePath();
     if (!base) {
         SDL_Log("Dossier du jeu : %s", SDL_GetError());
@@ -72,7 +79,7 @@ void parallax(double& cameraX, double secondes) {
 int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
     Entities entity;
-    if (!loadFiles(rendu, plans,entity)) return 1;
+    if (!loadFiles(rendu, plans, entity)) return 1;
 
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();
@@ -90,6 +97,16 @@ int gameLoopRender(SDL_Renderer* rendu) {
         const Uint64 maintenant = SDL_GetTicksNS();
         const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
         precedent = maintenant;
+
+        //ADDED BY ALEX FOR MOVEMENT
+        // Clavier
+        const bool* touches = SDL_GetKeyboardState(nullptr);
+        const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
+        const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
+
+        // Movement + draw
+        entity.front().Move(secondes, dx, dy);
+        parallax(cameraX, secondes);
 
         // Movement + draw
         parallax(cameraX, secondes);

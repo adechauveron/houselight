@@ -43,14 +43,21 @@ void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
 }
 
 //Fonction de Déplacement Commune TEMPORAIRE
-void Entity::Move(SDL_FRect carre, int index,double secondes, int dx, int dy)
+void Entity::Move(double secondes, int dx, int dy)
 {
-	GetPosition(index);
 	const double norme = std::hypot(dx, dy);
-	if (norme > 0) {
-		x = x * 190.0f * secondes;
-		y = y * 190.0f * secondes;
-	}
+	//Si aucune touche
+	if (norme == 0) return; 
+
+	constexpr double vitesse = 300.0; // pixels par seconde
+
+	// On divise par la norme pour ne pas aller plus vite en diagonale (obtenu après test)
+	x += static_cast<float>(dx / norme * vitesse * secondes);
+	y += static_cast<float>(dy / norme * vitesse * secondes);
+
+	// On reste dans l'ecran
+	x = std::clamp(x, 0.0f, largeur - w);
+	y = std::clamp(y, 0.0f, hauteur - h);
 }
 
 //Fonction de Tir Commun TEMPORAIRE
@@ -64,4 +71,38 @@ void Entity::Shoot(Projectile& bullet)
 bool Entity::Kill()
 {
 	return life < 0;
+}
+
+//Sprite
+SDL_Texture* Entity::SetTexture(SDL_Renderer* rendu, const char* fichier)
+{
+	// Deja chargee avec ce fichier : on la reutilise
+	if (sprite.texture && std::string(sprite.fichier) == fichier)
+		return sprite.texture;
+
+	const char* base = SDL_GetBasePath();
+	if (!base) {
+		SDL_Log("Dossier du jeu : %s", SDL_GetError());
+		return nullptr;
+	}
+
+	const std::string chemin = std::string(base) + "assets/" + fichier;
+	SDL_Texture* texture = IMG_LoadTexture(rendu, chemin.c_str());
+	if (!texture) {
+		SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
+		return nullptr;
+	}
+
+	// On libere l'ancien sprite si on en change
+	if (sprite.texture)
+		SDL_DestroyTexture(sprite.texture);
+
+	sprite.fichier = fichier;
+	sprite.texture = texture;
+	return texture;
+}
+
+SDL_Texture* Entity::GetTexture() const
+{
+	return sprite.texture;
 }

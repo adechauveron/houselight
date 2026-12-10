@@ -27,12 +27,17 @@ public:
 	int GetDamage();
 	float GetPosition(int index);
 
+	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
+	SDL_Texture* GetTexture() const;
+
 	//Setters
 	void SetLife(int health);
 	void SetDamage(int hurt);
 	void SetPosition(float coordx, float coordy, float coordw, float coordh);
 
 	//Fonctions utiles
+	void Move(double secondes, int dx, int dy);
+	//void Shoot(Projectile& bullet);
 	void Move(SDL_FRect carre,int index,double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
