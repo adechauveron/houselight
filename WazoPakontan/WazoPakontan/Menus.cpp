@@ -14,7 +14,6 @@ void Button::Render(SDL_Renderer* rendu, SDL_FRect rect) {
 	else {
 		OnMouseExit();
 	}
-	SDL_RenderTexture(rendu, texture, nullptr, rect);
 	return;
 }
 
