@@ -14,7 +14,7 @@ static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
                            entity.GetPosition(2), entity.GetPosition(3) };
 
     SDL_Texture* sprite = entity.GetTexture();
-    // Pas de sprite (ex : ennemis pour l'instant) : rectangle de la couleur courante
+    // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
 
     return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
@@ -85,7 +85,7 @@ void parallax(double& cameraX, double secondes) {
 }
 
 // Fait apparaitre un ennemi au bord droit, a une hauteur au hasard
-static void faireApparaitreEnnemi(Ennemis& ennemis, int numero) {
+static void EnnemiSpawn(Ennemis& ennemis, int numero) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
 
@@ -110,7 +110,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Uint64 precedent = SDL_GetTicksNS();
 
     // Apparition des ennemis
-    constexpr double delaiApparition = 1.5; // secondes entre deux ennemis
+    constexpr double delaiApparition = 1.5;
     double chronoApparition = 0;
     int nombreApparus = 0;
 
@@ -121,14 +121,13 @@ int gameLoopRender(SDL_Renderer* rendu) {
             if (e.type == SDL_EVENT_QUIT ||
                 (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
                 return 0;
-
-            // Tir : un projectile par appui sur C
-            // (!e.key.repeat ignore la repetition auto quand on laisse la touche enfoncee)
+           
+            //ADDED BY ALEX FOR SHOOTING
             if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_C && !e.key.repeat)
                 joueur.ShootPlayer();
         }
 
-        // Delta time
+
         const Uint64 maintenant = SDL_GetTicksNS();
         const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
         precedent = maintenant;
@@ -139,24 +138,24 @@ int gameLoopRender(SDL_Renderer* rendu) {
         const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
         const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-        // Joueur + projectiles
+        // Mouvement Joueur + Projectille
         joueur.MovePlayer(secondes, dx, dy);
         joueur.UpdatePlayer(secondes);
 
-        // Ennemis : apparition, deplacement automatique, suppression hors ecran
+        //ADDED BY ALEX : ENNEMI SPAWN
         chronoApparition += secondes;
-        if (chronoApparition >= delaiApparition) {
+        if (chronoApparition >= delaiApparition) 
+        {
             chronoApparition -= delaiApparition;
-            faireApparaitreEnnemi(ennemis, nombreApparus++);
+            EnnemiSpawn(ennemis, nombreApparus++);
         }
-        for (auto& ennemi : ennemis) {
+        for (auto& ennemi : ennemis) 
+        {
             ennemi->MoveEnnemies(secondes);
             ennemi->UpdateEnnemies();
         }
-        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer),
-            ennemis.end());
+        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer),ennemis.end());
 
-        // Fond + dessin
         parallax(cameraX, secondes);
         if (!render(rendu, plans, joueur, ennemis, cameraX)) break;
         SDL_Delay(8);
