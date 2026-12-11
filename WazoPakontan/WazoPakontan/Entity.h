@@ -1,0 +1,42 @@
+#pragma once
+#include "Utilities.h"
+#include "Projectile.h"
+
+class Entity
+{
+protected:
+	//Data des Entities 
+	int life = 1;
+	float x = 0;
+	float y = 0;
+	float w = 0;
+	float h = 0;
+	Calque sprite;
+	Projectile bullet;
+	
+public:
+	//TEMPORAIRE
+	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
+
+	//Constructeurs et Destructeurs
+	Entity();
+	virtual ~Entity() { std::cout << "Entity detruite\n"; }
+
+	//Getters
+	int GetLife();
+	int GetDamage();
+	float GetPosition(int index);
+
+	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
+	SDL_Texture* GetTexture() const;
+
+	//Setters
+	void SetLife(int health);
+	void SetDamage(int hurt);
+	void SetPosition(float coordx, float coordy, float coordw, float coordh);
+
+	//Fonctions utiles
+	void Move(double secondes, int dx, int dy);
+	void Shoot(Projectile& bullet);
+	bool Kill();
+};
