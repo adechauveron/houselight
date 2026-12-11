@@ -38,4 +38,10 @@ class mob2 :public Ennemies
 public:
 	mob2(float departX, float departY);
 	virtual void MoveEnnemies(double secondes) override;
+
+};
+
+class mob3 :public Ennemies
+{
+
 };
