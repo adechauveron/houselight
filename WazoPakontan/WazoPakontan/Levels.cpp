@@ -47,7 +47,7 @@ std::vector<MobType> mobWave;
 
 bool ChargerNiveau(int numero)
 {
-	const std::string chemin = "assets/level/Level_" + std::to_string(numero) + ".txt";
+	const std::string chemin = "ID_Levels/Level_" + std::to_string(numero) + ".txt";
 	std::ifstream f(chemin);
 
 	if (!f.is_open()) {
