@@ -1,2 +1,6 @@
 # houselight
-le shoot em up fait par des alexandres pour des alexandres
+Le shoot em up fait par des Alexandres pour des Alexandres
+
+Assets : 
+Pigeon (https://windmills-light.itch.io/pigeon-bird-fly)
+Background (https://bongseng.itch.io/parallax-city-paris)
