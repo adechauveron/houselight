@@ -19,6 +19,7 @@ class Levels
 	static const int lvlnb = 3;
 	static const int enmnb = 4;
 	Player pigeon;
+	std::vector<std::unique_ptr<Ennemies>> Soci�t�;
 	std::vector <Ennemies> Societe = {};
 	std::array<std::string, lvlnb> levels = {};
 

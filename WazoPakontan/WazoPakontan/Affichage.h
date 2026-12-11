@@ -1,20 +1,20 @@
 #pragma once
-#include "Utilities.h" 
+#include "Utilities.h"
 #include "Entity.h"
+#include "Player.h"
+#include "Ennemies.h"
 
 
 
 using Calques = std::array<Calque, 16>;
 using Entities = std::vector<Entity>;
 
-static bool dessinerCalque(SDL_Renderer* rendu, Calque& plans, double cameraX);
-static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity);
-// loads every files in different arrays (like plans for the parallax)
+using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
+
 // Pas sur de cette fonction
-bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity);
-// Calculates the parallax movement of the background based on delta time
+bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur);
 void parallax(double& cameraX, double secondes);
-// Shows the current calculated frame (ment to be in a game loop)
-bool render(SDL_Renderer* rendu, const Calques& plans, const Entities& entity, double cameraX);
+bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
+    const Ennemis& ennemis, double cameraX);
 // boucle qui affiche tout
 int gameLoopRender(SDL_Renderer* rendu);

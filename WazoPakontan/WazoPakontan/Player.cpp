@@ -21,7 +21,12 @@ void Player::MovePlayer(double secondes, int dx, int dy)
 
 //Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
 
-void Player::ShootPlayer(Projectile& bullet)
+void Player::ShootPlayer()
 {
-	Shoot(bullet);
+	tirs.Tirer(x + w, y + h / 2.0f);
+}
+
+void Player::UpdatePlayer(double secondes)
+{
+	tirs.MettreAJour(secondes);
 }

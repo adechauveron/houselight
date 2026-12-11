@@ -7,7 +7,7 @@ class Projectile
 public:
 	int damage = 1;
 	Calque sprite;
-	SDL_FRect rect{ 0.0f, 0.0f, 16.0f, 6.0f };
+	SDL_FRect rect{ 0.0f, 0.0f, 30.0f, 10.0f };
 	float vitesse = 900.0f;
 	bool actif = false; //quand le tir est actif
 
@@ -20,7 +20,8 @@ public:
 	void MettreAJour(double secondes);
 };
 
-// Gere tous les projectiles du joueur presents a l'ecran
+
+// Gere tous les projectiles à l'écran
 class Tirs
 {
 	std::vector<Projectile> projectiles;
@@ -28,4 +29,13 @@ class Tirs
 public:
 	void Tirer(float x, float y);
 	void MettreAJour(double secondes);
+
+	// Dessine chaque projectile comme un rectangl TEMPORAIRE
+	bool DessinerProjectile(SDL_Renderer* rendu) const;
+
+	//liste les projectiles
+	std::vector<Projectile>& Liste() 
+	{ 
+		return projectiles; 
+	}
 };

@@ -10,15 +10,17 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 }
 
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
-    SDL_Texture* sprite = entity.GetTexture();
-    if (!sprite) return true; // shouldnt activate but in case there is no sprite
-
     SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1),
                            entity.GetPosition(2), entity.GetPosition(3) };
+
+    SDL_Texture* sprite = entity.GetTexture();
+    // Pas de sprite (ex : ennemis pour l'instant) : rectangle de la couleur courante
+    if (!sprite) return SDL_RenderFillRect(rendu, &destination);
+
     return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
 }
 
-bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
+bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
     plans = Calques{ {
         {"Background/skycolor.png", 0.10f},
         {"Background/skycloud.png", 0.15f},
@@ -38,11 +40,9 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
         {"Background/frontforest.png", 3.0f},
     } };
 
-    // temporaire
-    Entity john;
-    john.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
-    if (!john.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
-    entity.push_back(john);
+    // Le joueur (le pigeon)
+    joueur.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
+    if (!joueur.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
 
     const char* base = SDL_GetBasePath();
     if (!base) {
@@ -60,15 +60,23 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Entities& entity) {
     return true;
 }
 
-bool render(SDL_Renderer* rendu, const Calques& plans,Entities& entity, double cameraX) {
+bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
+    const Ennemis& ennemis, double cameraX) {
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
         if (!dessinerCalque(rendu, plan, cameraX)) return false;
     }
+
+    // Ennemis (rectangles marron tant qu'ils n'ont pas de sprite)
     SDL_SetRenderDrawColor(rendu, 152, 67, 42, 255);
-    for (auto& entities : entity) {
-        if (!dessinerEntity(rendu, entities)) return false;
+    for (const auto& ennemi : ennemis) {
+        if (!dessinerEntity(rendu, *ennemi)) return false;
     }
+
+    // Joueur puis ses projectiles
+    if (!dessinerEntity(rendu, joueur)) return false;
+    if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
+
     return SDL_RenderPresent(rendu);
 }
 
@@ -76,21 +84,48 @@ void parallax(double& cameraX, double secondes) {
     cameraX += 200 * secondes;
 }
 
+// Fait apparaitre un ennemi au bord droit, a une hauteur au hasard
+static void faireApparaitreEnnemi(Ennemis& ennemis, int numero) {
+    const float departX = static_cast<float>(largeur);
+    const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
+
+    // Un ennemi sur trois est un mob2 (plus rapide)
+    if (numero % 3 == 2)
+        ennemis.push_back(std::make_unique<mob2>(departX, departY));
+    else
+        ennemis.push_back(std::make_unique<mob>(departX, departY));
+}
+
+static bool ennemiARetirer(const std::unique_ptr<Ennemies>& ennemi) {
+    return ennemi->Kill();
+}
+
 int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
-    Entities entity;
-    if (!loadFiles(rendu, plans, entity)) return 1;
+    Player joueur;
+    Ennemis ennemis;
+    if (!loadFiles(rendu, plans, joueur)) return 1;
 
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();
+
+    // Apparition des ennemis
+    constexpr double delaiApparition = 1.5; // secondes entre deux ennemis
+    double chronoApparition = 0;
+    int nombreApparus = 0;
 
     for (;;) {
         // Events
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT ||
-               (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+                (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
                 return 0;
+
+            // Tir : un projectile par appui sur C
+            // (!e.key.repeat ignore la repetition auto quand on laisse la touche enfoncee)
+            if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_C && !e.key.repeat)
+                joueur.ShootPlayer();
         }
 
         // Delta time
@@ -104,13 +139,26 @@ int gameLoopRender(SDL_Renderer* rendu) {
         const int dx = touches[SDL_SCANCODE_RIGHT] - touches[SDL_SCANCODE_LEFT];
         const int dy = touches[SDL_SCANCODE_DOWN] - touches[SDL_SCANCODE_UP];
 
-        // Movement + draw
-        entity.front().Move(secondes, dx, dy);
-        parallax(cameraX, secondes);
+        // Joueur + projectiles
+        joueur.MovePlayer(secondes, dx, dy);
+        joueur.UpdatePlayer(secondes);
 
-        // Movement + draw
+        // Ennemis : apparition, deplacement automatique, suppression hors ecran
+        chronoApparition += secondes;
+        if (chronoApparition >= delaiApparition) {
+            chronoApparition -= delaiApparition;
+            faireApparaitreEnnemi(ennemis, nombreApparus++);
+        }
+        for (auto& ennemi : ennemis) {
+            ennemi->MoveEnnemies(secondes);
+            ennemi->UpdateEnnemies();
+        }
+        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer),
+            ennemis.end());
+
+        // Fond + dessin
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, entity, cameraX)) break;
+        if (!render(rendu, plans, joueur, ennemis, cameraX)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
