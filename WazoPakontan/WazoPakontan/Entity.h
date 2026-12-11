@@ -39,4 +39,5 @@ public:
 	void Move(double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
+	bool Collision(Projectile& bullet, Entity& entity);
 };

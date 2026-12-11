@@ -29,7 +29,7 @@ void Tirs::Tirer(float x, float y)
 	projectiles.push_back(baguette);
 }
 
-// Renvoie true si le projectile doit etre retire de la liste
+
 static bool estInactif(const Projectile& baguette)
 {
 	return !baguette.actif;

@@ -38,6 +38,19 @@ void mob2::MoveEnnemies(double secondes)
 	MoveStraightLine(secondes);
 }
 
+mob3::mob3(float departX, float departY)
+{
+	SetPosition(departX, departY, tailleMob, tailleMob);
+	directionX = -1.0f;
+	directionY = 0.0f;
+	vitesse = 50.0f;
+}
+
+void mob3::MoveEnnemies(double secondes)
+{
+	MoveStraightLine(secondes);
+}
+
 //Utilise la fonction commune
 
 void Ennemies::ShootEnnemies(Projectile& bullet)
@@ -46,14 +59,14 @@ void Ennemies::ShootEnnemies(Projectile& bullet)
 }
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE
-bool Ennemies::UpdateEnnemies()
+bool Ennemies::UpdateEnnemies(Ennemies& ennemy, Projectile& bullet)
 {
 	const bool OutOfScreen = x + w < 0.0f || x > largeur ||
 		y + h < 0.0f || y > hauteur;
 	if (OutOfScreen)
 		life = 0;
-
+	return (ennemy.Collision(bullet, ennemy));
+	
 	return Kill();
 }
-
 

@@ -89,14 +89,20 @@ static void EnnemiSpawn(Ennemis& ennemis, int numero) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
 
-    // Un ennemi sur trois est un mob2 (plus rapide)
+    // Mob SPAWN ALEATOIRE TEMPORAIRE PARSER SOON
     if (numero % 3 == 2)
+    {
         ennemis.push_back(std::make_unique<mob2>(departX, departY));
+    }
+    if (numero % 3 == 3)
+    {
+        ennemis.push_back(std::make_unique<mob3>(departX, departY));
+    }
     else
         ennemis.push_back(std::make_unique<mob>(departX, departY));
 }
 
-static bool ennemiARetirer(const std::unique_ptr<Ennemies>& ennemi) {
+static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
     return ennemi->Kill();
 }
 
@@ -104,6 +110,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
     Player joueur;
     Ennemis ennemis;
+    Projectile bullet;
     if (!loadFiles(rendu, plans, joueur)) return 1;
 
     double cameraX = 0;
@@ -117,6 +124,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
     for (;;) {
         // Events
         SDL_Event e;
+        bool Boom;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT ||
                 (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
@@ -124,9 +132,10 @@ int gameLoopRender(SDL_Renderer* rendu) {
            
             //ADDED BY ALEX FOR SHOOTING
             if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_C && !e.key.repeat)
+            {
                 joueur.ShootPlayer();
+            }
         }
-
 
         const Uint64 maintenant = SDL_GetTicksNS();
         const double secondes = static_cast<double>(maintenant - precedent) / 1.0e9;
@@ -152,7 +161,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
         for (auto& ennemi : ennemis) 
         {
             ennemi->MoveEnnemies(secondes);
-            ennemi->UpdateEnnemies();
+            ennemi->UpdateEnnemies(*ennemi, bullet);
         }
         ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer),ennemis.end());
 

@@ -21,5 +21,10 @@ public:
 	{ 
 		return tirs; 
 	}
+
+	Tirs& ObtainTirs()
+	{
+		return tirs;
+	}
 };
 
