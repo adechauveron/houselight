@@ -21,7 +21,7 @@ public:
 
 	void ShootEnnemies(Projectile& bullet);
 
-	bool UpdateEnnemies(Ennemies& ennemy, Projectile& bullet);
+	void UpdateEnnemies(Tirs& tirs);
 };
 
 

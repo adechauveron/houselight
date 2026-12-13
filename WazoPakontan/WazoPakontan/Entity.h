@@ -27,6 +27,7 @@ public:
 	int GetLife();
 	int GetDamage();
 	float GetPosition(int index);
+	SDL_FRect GetRect() const { return { x, y, w, h }; }
 
 	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
 	SDL_Texture* GetTexture() const;
@@ -41,4 +42,6 @@ public:
 	void Shoot(Projectile& bullet);
 	bool Kill();
 	bool Collision(Projectile& bullet, Entity& entity);
+
+
 };

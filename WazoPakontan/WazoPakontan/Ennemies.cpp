@@ -59,14 +59,21 @@ void Ennemies::ShootEnnemies(Projectile& bullet)
 }
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE
-bool Ennemies::UpdateEnnemies(Ennemies& ennemy, Projectile& bullet)
+
+void Ennemies::UpdateEnnemies(Tirs& tirs)
 {
-	const bool OutOfScreen = x + w < 0.0f || x > largeur ||
-		y + h < 0.0f || y > hauteur;
-	if (OutOfScreen)
+	if (x + w < 0.0f || x > largeur || y + h < 0.0f || y > hauteur)
 		life = 0;
-	return (ennemy.Collision(bullet, ennemy));
-	
-	return Kill();
+
+	const SDL_FRect corps{ x, y, w, h };
+	for (auto& baguette : tirs.Liste())
+	{
+		if (baguette.actif && seRecouvrent(corps, baguette.rect))
+		{
+			life -= baguette.Damage();
+			baguette.actif = false;   
+			break;
+		}
+	}
 }
 

@@ -90,11 +90,11 @@ static void EnnemiSpawn(Ennemis& ennemis, int numero) {
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
 
     // Mob SPAWN ALEATOIRE TEMPORAIRE PARSER SOON
-    if (numero % 3 == 2)
+    if (numero % 3 == 1)
     {
         ennemis.push_back(std::make_unique<mob2>(departX, departY));
     }
-    if (numero % 3 == 3)
+    else if (numero % 3 == 2)
     {
         ennemis.push_back(std::make_unique<mob3>(departX, departY));
     }
@@ -103,7 +103,7 @@ static void EnnemiSpawn(Ennemis& ennemis, int numero) {
 }
 
 static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
-    return ennemi->Kill();
+    return ennemi->GetLife() <= 0;
 }
 
 int gameLoopRender(SDL_Renderer* rendu) {
@@ -161,9 +161,29 @@ int gameLoopRender(SDL_Renderer* rendu) {
         for (auto& ennemi : ennemis) 
         {
             ennemi->MoveEnnemies(secondes);
-            ennemi->UpdateEnnemies(*ennemi, bullet);
+            ennemi->UpdateEnnemies(joueur.ObtainTirs());
         }
-        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer),ennemis.end());
+        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer), ennemis.end());
+      
+        // Collision joueur <-> ennemis
+        const SDL_FRect corpsJoueur = joueur.GetRect();
+        for (const auto& ennemi : ennemis)
+        {
+            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
+            {
+                joueur.SetLife(0);
+                break;
+            }
+        }
+
+        // Partie terminée
+        if (joueur.GetLife() <= 0)
+        {
+            render(rendu, plans, joueur, ennemis, cameraX); // dernière image, le pigeon sur l'ennemi
+            SDL_Log("Game over !");
+            SDL_Delay(1500);                                // on laisse le temps de voir
+            return 0;
+        }
 
         parallax(cameraX, secondes);
         if (!render(rendu, plans, joueur, ennemis, cameraX)) break;
