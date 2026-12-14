@@ -1,5 +1,5 @@
 #include "Affichage.h"
-#include "Menus.h"
+
 
 static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
@@ -112,6 +112,11 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Player joueur;
     Ennemis ennemis;
     Projectile bullet;
+    int score = 0;
+
+    TexteDynamique compteurTexte;
+    compteurTexte.police = TTF_OpenFont("assets/Fonts/Grapesoda.ttf", 8.0f);
+
     if (!loadFiles(rendu, plans, joueur)) return 1;
 
     // Show Menu before anything else
@@ -174,15 +179,24 @@ int gameLoopRender(SDL_Renderer* rendu) {
         for (auto& ennemi : ennemis) 
         {
             ennemi->MoveEnnemies(secondes);
-            ennemi->UpdateEnnemies(joueur.ObtainTirs());
+            ennemi->UpdateEnnemies(joueur.ObtainTirs(),score);
         }
         ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer), ennemis.end());
-      
+        std::cout << score;
+       
+        //AFFICHAGE SCORE
+
+        compteurTexte.mettreAJour(rendu, "Score : ", 32.0f, 32.0f);
+        SDL_SetRenderDrawColor(rendu, 30, 60, 30, 255);
+        compteurTexte.afficher(rendu);
+
+        
+        
+        
         // Collision joueur <-> ennemis
-        const SDL_FRect corpsJoueur = joueur.GetRect();
         for (const auto& ennemi : ennemis)
         {
-            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
+            if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
             {
                 joueur.SetLife(0);
                 break;
@@ -203,5 +217,6 @@ int gameLoopRender(SDL_Renderer* rendu) {
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
+    compteurTexte.nettoyer();
     return 1;
 }

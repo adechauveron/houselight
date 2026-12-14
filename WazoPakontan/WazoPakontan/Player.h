@@ -1,9 +1,12 @@
 #pragma once
 #include "Entity.h"
+#include "Ennemies.h"
 #include "Projectile.h"
+
 class Player:public Entity
 {
 	Tirs tirs;
+	int score =0;
 
 public:
 	Player();
