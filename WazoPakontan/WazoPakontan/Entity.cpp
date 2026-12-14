@@ -70,13 +70,41 @@ void Entity::Shoot(Projectile& bullet)
 //Peut être utilisé pour remove les ennemis de la map
 bool Entity::Kill()
 {
-	return life < 0;
+	if (life <= 0)
+	{
+		alive = false;
+		return alive;
+	}
+	return alive;
 }
+
+static bool doesOverlap(SDL_FRect target)
+{
+	Entity entity;
+	return entity.GetPosition(0) + entity.GetPosition(2) > target.x
+		&& entity.GetPosition(0) < target.x + target.w
+		&& entity.GetPosition(1) + entity.GetPosition(3) > target.y
+		&& entity.GetPosition(1) < target.y + target.h;
+}
+
+bool Entity::Collision(Projectile& bullet, Entity& entity)
+{
+
+	if (doesOverlap(bullet.rect))
+	{
+		entity.life = 0;
+		return entity.Kill();
+	}
+	return false;
+}
+
+
+
+
 
 //Sprite
 SDL_Texture* Entity::SetTexture(SDL_Renderer* rendu, const char* fichier)
 {
-	// Deja chargee avec ce fichier : on la reutilise
 	if (sprite.texture && std::string(sprite.fichier) == fichier)
 		return sprite.texture;
 
@@ -93,7 +121,6 @@ SDL_Texture* Entity::SetTexture(SDL_Renderer* rendu, const char* fichier)
 		return nullptr;
 	}
 
-	// On libere l'ancien sprite si on en change
 	if (sprite.texture)
 		SDL_DestroyTexture(sprite.texture);
 

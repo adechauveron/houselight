@@ -30,7 +30,7 @@ public:
 	void Tirer(float x, float y);
 	void MettreAJour(double secondes);
 
-	// Dessine chaque projectile comme un rectangl TEMPORAIRE
+	// Dessine chaque projectile comme un rectangle TEMPORAIRE
 	bool DessinerProjectile(SDL_Renderer* rendu) const;
 
 	//liste les projectiles

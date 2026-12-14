@@ -12,8 +12,9 @@ Ennemies::Ennemies()
 }
 
 
-mob::mob(float departX, float departY)
+mob::mob(SDL_Renderer* rendu, float departX, float departY)
 {
+	SetTexture(rendu, "Enemy/Bread.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
@@ -26,14 +27,29 @@ void mob::MoveEnnemies(double secondes)
 	MoveStraightLine(secondes);
 }
 
-mob2::mob2(float departX, float departY)
+mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 {
+	SetTexture(rendu, "Enemy/Croissant.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 260.0f;
 }
 void mob2::MoveEnnemies(double secondes)
+{
+	MoveStraightLine(secondes);
+}
+
+mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
+{
+	SetTexture(rendu, "Enemy/Macaron.png");
+	SetPosition(departX, departY, tailleMob, tailleMob);
+	directionX = -1.0f;
+	directionY = 0.0f;
+	vitesse = 50.0f;
+}
+
+void mob3::MoveEnnemies(double secondes)
 {
 	MoveStraightLine(secondes);
 }
@@ -46,14 +62,21 @@ void Ennemies::ShootEnnemies(Projectile& bullet)
 }
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE
-bool Ennemies::UpdateEnnemies()
+
+void Ennemies::UpdateEnnemies(Tirs& tirs)
 {
-	const bool OutOfScreen = x + w < 0.0f || x > largeur ||
-		y + h < 0.0f || y > hauteur;
-	if (OutOfScreen)
+	if (x + w < 0.0f || x > largeur || y + h < 0.0f || y > hauteur)
 		life = 0;
 
-	return Kill();
+	const SDL_FRect corps{ x, y, w, h };
+	for (auto& baguette : tirs.Liste())
+	{
+		if (baguette.actif && seRecouvrent(corps, baguette.rect))
+		{
+			life -= baguette.Damage();
+			baguette.actif = false;   
+			break;
+		}
+	}
 }
-
 

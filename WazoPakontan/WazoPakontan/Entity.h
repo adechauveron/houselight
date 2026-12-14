@@ -11,13 +11,11 @@ protected:
 	float y = 0;
 	float w = 0;
 	float h = 0;
+	bool alive = true;
 	Calque sprite;
 	Projectile bullet;
 	
 public:
-	//TEMPORAIRE
-	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
-
 	//Constructeurs et Destructeurs
 	Entity();
 	virtual ~Entity() { std::cout << "Entity detruite\n"; }
@@ -26,6 +24,7 @@ public:
 	int GetLife();
 	int GetDamage();
 	float GetPosition(int index);
+	SDL_FRect GetRect() const { return { x, y, w, h }; }
 
 	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
 	SDL_Texture* GetTexture() const;
@@ -39,4 +38,7 @@ public:
 	void Move(double secondes, int dx, int dy);
 	void Shoot(Projectile& bullet);
 	bool Kill();
+	bool Collision(Projectile& bullet, Entity& entity);
+
+
 };
