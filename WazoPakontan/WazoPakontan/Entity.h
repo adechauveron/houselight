@@ -16,9 +16,6 @@ protected:
 	Projectile bullet;
 	
 public:
-	//TEMPORAIRE
-	SDL_FRect carre{ 368.0f, 268.0f, 64.0f, 64.0f };
-
 	//Constructeurs et Destructeurs
 	Entity();
 	virtual ~Entity() { std::cout << "Entity detruite\n"; }

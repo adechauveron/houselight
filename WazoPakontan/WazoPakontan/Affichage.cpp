@@ -40,7 +40,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
         {"Background/barge river.png", 1.75f},
         {"Background/frontforest.png", 3.0f},
     } };
-
+    
     // Le joueur (le pigeon)
     joueur.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
     if (!joueur.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
@@ -75,6 +75,7 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     }
 
     // Joueur puis ses projectiles
+
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
