@@ -5,6 +5,7 @@
 class Ennemies :public Entity
 {
 protected:
+	int scoreEnnemis = 1;
 	float directionX = -1.0f;
 	float directionY = 0.0f;
 	float vitesse = 150.0f;
@@ -51,4 +52,10 @@ class mob3 :public Ennemies
 public:
 	mob3(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(double secondes) override;
+};
+
+class Boss :public Ennemies
+{
+public:
+		Boss(SDL_Renderer* rendu, float departX, float departY);
 };

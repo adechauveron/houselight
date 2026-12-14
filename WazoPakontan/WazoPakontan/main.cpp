@@ -26,6 +26,7 @@ int main(int, char**) {
 
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);
+    TTF_Quit();
     SDL_Quit();
     return resultat;
 }

@@ -21,6 +21,7 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	directionY = 0.0f;
 	vitesse = 150.0f;
 	life = 3;
+	scoreEnnemis = 50;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -36,6 +37,7 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 260.0f;
+	scoreEnnemis = 10;
 }
 void mob2::MoveEnnemies(double secondes)
 {
@@ -50,6 +52,7 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionY = 0.0f;
 	vitesse = 50.0f;
 	life = 5;
+	scoreEnnemis = 100;
 }
 
 void mob3::MoveEnnemies(double secondes)
@@ -84,10 +87,21 @@ void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 		if (baguette.actif && seRecouvrent(corps, baguette.rect))
 		{
 			life -= baguette.Damage();
-			score += 1;
+			if (life <= 0)
+			{
+				score += scoreEnnemis;
+			}
 			baguette.actif = false;   
 			break;
 		}
 	}
 }
 
+Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
+{
+	life = 50;
+	scoreEnnemis = 1000;
+	SetPosition(departX, departY, tailleMob, tailleMob);
+	//le Boulanger
+	//SetTexture(rendu, "Enemy/Boulanger.png");
+}
