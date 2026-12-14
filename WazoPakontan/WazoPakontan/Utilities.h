@@ -1,0 +1,22 @@
+#pragma once
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <array>
+#include <cmath>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <fstream>
+
+struct Calque {
+    const char* fichier ="";
+    double facteur = 0.0;
+    SDL_Texture* texture = nullptr;
+};
+
+inline constexpr int largeur = 1500;
+inline constexpr int hauteur = 800;
+
+bool seRecouvrent(const SDL_FRect& a, const SDL_FRect& b);
