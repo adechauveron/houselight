@@ -86,21 +86,21 @@ void parallax(double& cameraX, double secondes) {
 }
 
 // Fait apparaitre un ennemi au bord droit, a une hauteur au hasard
-static void EnnemiSpawn(Ennemis& ennemis, int numero) {
+static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, int numero) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
 
     // Mob SPAWN ALEATOIRE TEMPORAIRE PARSER SOON
     if (numero % 3 == 1)
     {
-        ennemis.push_back(std::make_unique<mob2>(departX, departY));
+        ennemis.push_back(std::make_unique<mob2>(rendu, departX, departY));
     }
     else if (numero % 3 == 2)
     {
-        ennemis.push_back(std::make_unique<mob3>(departX, departY));
+        ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
     }
     else
-        ennemis.push_back(std::make_unique<mob>(departX, departY));
+        ennemis.push_back(std::make_unique<mob>(rendu, departX, departY));
 }
 
 static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
@@ -131,7 +131,6 @@ int gameLoopRender(SDL_Renderer* rendu) {
     for (;;) {
         // Events
         SDL_Event e;
-        bool Boom;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT)
                 return 0;
@@ -170,7 +169,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
         if (chronoApparition >= delaiApparition) 
         {
             chronoApparition -= delaiApparition;
-            EnnemiSpawn(ennemis, nombreApparus++);
+            EnnemiSpawn(rendu, ennemis, nombreApparus++);
         }
         for (auto& ennemi : ennemis) 
         {
