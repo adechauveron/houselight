@@ -12,13 +12,13 @@ Ennemies::Ennemies()
 }
 
 
-mob::mob(float departX, float departY, Calque mobsprite)
+mob::mob(SDL_Renderer* rendu, float departX, float departY)
 {
+	SetTexture(rendu, "Enemy/Bread.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 150.0f;
-	sprite = mobsprite;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -27,26 +27,26 @@ void mob::MoveEnnemies(double secondes)
 	MoveStraightLine(secondes);
 }
 
-mob2::mob2(float departX, float departY, Calque mobsprite)
+mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 {
+	SetTexture(rendu, "Enemy/Croissant.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 260.0f;
-	sprite = mobsprite;
 }
 void mob2::MoveEnnemies(double secondes)
 {
 	MoveStraightLine(secondes);
 }
 
-mob3::mob3(float departX, float departY, Calque mobsprite)
+mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 {
+	SetTexture(rendu, "Enemy/Macaron.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
-	sprite = mobsprite;
 }
 
 void mob3::MoveEnnemies(double secondes)

@@ -33,20 +33,20 @@ inline constexpr float tailleMob = 64.0f;
 class mob :public Ennemies
 {
 public:
-	mob(float departX, float departY);
+	mob(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(double secondes) override;
 };
 
 class mob2 :public Ennemies
 {
 public:
-	mob2(float departX, float departY);
+	mob2(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(double secondes) override;
 };
 
 class mob3 :public Ennemies
 {
 public:
-	mob3(float departX, float departY);
+	mob3(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(double secondes) override;
 };
