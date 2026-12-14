@@ -1,20 +1,31 @@
 #pragma once
 #include "Entity.h"
 #include "Projectile.h"
+
 class Player:public Entity
 {
 	Tirs tirs;
 
+	// Pour l'animation du joueur
+	IMG_Animation* vol = nullptr;
+	std::vector<SDL_Texture*> texturesVol;
+	int imageActuelle = 0;
+	double chronoImage = 0; // temps entre les frames
+	void Animer(double secondes);
+
 public:
 	Player();
-	virtual ~Player() { std::cout << "Player detruite\n"; }
+	virtual ~Player();
+
+	bool LoadAnimation(SDL_Renderer* rendu);
+	SDL_Texture* GetTexture() const override;
 	//Fonctions Utiles
 	void ChangeWeapon();
 	void MovePlayer(double secondes, int dx, int dy);
 	
 	//Tirs du joueurs
 	void ShootPlayer();
-	//POUR L4INSTANT UPDATE LES TIRS
+	//POUR L'INSTANT UPDATE LES TIRS
 	void UpdatePlayer(double secondes);
 
 	const Tirs& GetTirs() const 
@@ -26,20 +37,6 @@ public:
 	{
 		return tirs;
 	}
-//protected:
-//	// Flight animation test
-//	IMG_Animation Flight = { 
-//		128,
-//		128,
-//		6,
-//		{"Pigeon_MainChr/Pigeon_fly_1.png",
-//		"Pigeon_MainChr/Pigeon_fly_2.png",
-//		"Pigeon_MainChr/Pigeon_fly_3.png", AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-//		"Pigeon_MainChr/Pigeon_fly_4.png",
-//		"Pigeon_MainChr/Pigeon_fly_5.png",
-//		"Pigeon_MainChr/Pigeon_fly_6.png"},
-//		25
-//	}
 };							  
 
 
