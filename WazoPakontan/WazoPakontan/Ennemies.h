@@ -23,7 +23,7 @@ public:
 	// Tire vers la gauche selon le cooldown
 	void ShootEnnemies(Tirs& tirsEnnemis, double secondes);
 
-	void UpdateEnnemies(Tirs& tirs);
+	void UpdateEnnemies(Tirs& tirs, int& score);
 };
 
 

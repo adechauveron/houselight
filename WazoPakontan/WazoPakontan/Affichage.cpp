@@ -1,5 +1,5 @@
 #include "Affichage.h"
-#include "Menus.h"
+
 
 static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
@@ -112,6 +112,14 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
     Player joueur;
     Projectile bullet;
+    int score = 0;
+
+    TTF_TextEngine* engine = TTF_CreateRendererTextEngine(rendu);
+    TTF_Font* font = TTF_OpenFont("assets/Fonts/Grapesoda.ttf", 12.0f);
+    TTF_Text *scoretext = TTF_CreateText(engine, font, "Score : 0", 0);
+    char current_str[10] = "Score : 0";
+    char next_str[10];
+
     Ennemis ennemis;
     Tirs tirsEnnemis;
     if (!loadFiles(rendu, plans, joueur)) return 1;
@@ -176,6 +184,22 @@ int gameLoopRender(SDL_Renderer* rendu) {
         for (auto& ennemi : ennemis)
         {
             ennemi->MoveEnnemies(secondes);
+            ennemi->UpdateEnnemies(joueur.ObtainTirs(),score);
+        }
+        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer), ennemis.end());
+        std::cout << score;
+       
+        //AFFICHAGE SCORE
+        snprintf(next_str, sizeof(next_str), "Score : %d", score);
+
+        if (strcmp(current_str, next_str) != 0) {
+            snprintf(current_str, sizeof(current_str), "%s", next_str);
+            TTF_SetTextString(scoretext, current_str, 0);
+        }
+        // Dessin Ã  la position (x = 20, y = 20)
+        TTF_DrawRendererText(scoretext, 80.0f, 80.0f);
+        
+        // Collision joueur <-> ennemis
             ennemi->UpdateEnnemies(joueur.ObtainTirs());
             ennemi->ShootEnnemies(tirsEnnemis, secondes);   
         }
@@ -187,7 +211,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
         const SDL_FRect corpsJoueur = joueur.GetRect();
         for (const auto& ennemi : ennemis)
         {
-            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
+            if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
             {
                 joueur.SetLife(0);
                 break;
@@ -205,10 +229,10 @@ int gameLoopRender(SDL_Renderer* rendu) {
             }
         }
 
-        // Partie terminée
+        // Partie terminÃ©e
         if (joueur.GetLife() <= 0)
         {
-            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX); // dernière image, le pigeon sur l'ennemi
+            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX); // derniÃ¨re image, le pigeon sur l'ennemi
             SDL_Log("Game over !");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;

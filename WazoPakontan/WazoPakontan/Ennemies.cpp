@@ -71,7 +71,7 @@ void Ennemies::ShootEnnemies(Tirs& tirsEnnemis, double secondes)
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE
 
-void Ennemies::UpdateEnnemies(Tirs& tirs)
+void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 {
 	if (x + w < 0.0f || x > largeur || y + h < 0.0f || y > hauteur)
 		life = 0;
@@ -82,6 +82,7 @@ void Ennemies::UpdateEnnemies(Tirs& tirs)
 		if (baguette.actif && seRecouvrent(corps, baguette.rect))
 		{
 			life -= baguette.Damage();
+			score += 1;
 			baguette.actif = false;   
 			break;
 		}
