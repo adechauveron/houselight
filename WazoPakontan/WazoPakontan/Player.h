@@ -26,5 +26,20 @@ public:
 	{
 		return tirs;
 	}
-};
+protected:
+	// Flight animation test
+	IMG_Animation Flight = { 
+		128,
+		128,
+		6,
+		{"Pigeon_MainChr/Pigeon_fly_1.png",
+		"Pigeon_MainChr/Pigeon_fly_2.png",
+		"Pigeon_MainChr/Pigeon_fly_3.png",
+		"Pigeon_MainChr/Pigeon_fly_4.png",
+		"Pigeon_MainChr/Pigeon_fly_5.png",
+		"Pigeon_MainChr/Pigeon_fly_6.png"},
+		25
+	}
+};							  
+
 
