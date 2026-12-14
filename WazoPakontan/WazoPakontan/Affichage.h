@@ -17,6 +17,6 @@ using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur);
 void parallax(double& cameraX, double secondes);
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
-    const Ennemis& ennemis, double cameraX);
+    const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX);
 // boucle qui affiche tout
 int gameLoopRender(SDL_Renderer* rendu);

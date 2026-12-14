@@ -9,6 +9,7 @@ void Ennemies::MoveStraightLine(double secondes)
 Ennemies::Ennemies()
 {
 	std::cout << "Ennemies construite\n";
+	chronoTir = SDL_randf() * delaiTir;
 }
 
 
@@ -56,9 +57,16 @@ void mob3::MoveEnnemies(double secondes)
 
 //Utilise la fonction commune
 
-void Ennemies::ShootEnnemies(Projectile& bullet)
+void Ennemies::ShootEnnemies(Tirs& tirsEnnemis, double secondes)
 {
-	Shoot(bullet);
+	// Pas de tir tant que le mob n'est pas entièrement à l'écran
+	if (x + w > largeur || x < 0.0f) return;
+
+	chronoTir += static_cast<float>(secondes);
+	if (chronoTir < delaiTir) return;
+	chronoTir = 0.0f;
+
+	tirsEnnemis.Tirer(x, y + h / 2.0f, -1.0f);
 }
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE

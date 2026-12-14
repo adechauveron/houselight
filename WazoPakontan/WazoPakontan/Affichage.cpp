@@ -43,7 +43,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
     
     // Le joueur (le pigeon)
     joueur.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
-    if (!joueur.SetTexture(rendu, "Pigeon_MainChr/Pigeon idle.png")) return false;
+    if (!joueur.LoadAnimation(rendu)) return false;
 
     const char* base = SDL_GetBasePath();
     if (!base) {
@@ -62,19 +62,19 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
 }
 
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
-    const Ennemis& ennemis, double cameraX) {
+    const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX) {
+    
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
         if (!dessinerCalque(rendu, plan, cameraX)) return false;
     }
 
-    // Ennemis (rectangles marron tant qu'ils n'ont pas de sprite)
-    SDL_SetRenderDrawColor(rendu, 152, 67, 42, 255);
     for (const auto& ennemi : ennemis) {
         if (!dessinerEntity(rendu, *ennemi)) return false;
     }
 
-    // Joueur puis ses projectiles
+    // Projectiles ennemis (rouges)
+    if (!tirsEnnemis.DessinerProjectile(rendu, 255, 40, 40)) return false;
 
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
@@ -111,7 +111,6 @@ static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
 int gameLoopRender(SDL_Renderer* rendu) {
     Calques plans;
     Player joueur;
-    Ennemis ennemis;
     Projectile bullet;
     int score = 0;
 
@@ -121,6 +120,8 @@ int gameLoopRender(SDL_Renderer* rendu) {
     char current_str[10] = "Score : 0";
     char next_str[10];
 
+    Ennemis ennemis;
+    Tirs tirsEnnemis;
     if (!loadFiles(rendu, plans, joueur)) return 1;
 
     // Show Menu before anything else
@@ -180,7 +181,7 @@ int gameLoopRender(SDL_Renderer* rendu) {
             chronoApparition -= delaiApparition;
             EnnemiSpawn(rendu, ennemis, nombreApparus++);
         }
-        for (auto& ennemi : ennemis) 
+        for (auto& ennemi : ennemis)
         {
             ennemi->MoveEnnemies(secondes);
             ennemi->UpdateEnnemies(joueur.ObtainTirs(),score);
@@ -195,10 +196,19 @@ int gameLoopRender(SDL_Renderer* rendu) {
             snprintf(current_str, sizeof(current_str), "%s", next_str);
             TTF_SetTextString(scoretext, current_str, 0);
         }
-        // Dessin à la position (x = 20, y = 20)
+        // Dessin Ã  la position (x = 20, y = 20)
         TTF_DrawRendererText(scoretext, 80.0f, 80.0f);
         
         // Collision joueur <-> ennemis
+            ennemi->UpdateEnnemies(joueur.ObtainTirs());
+            ennemi->ShootEnnemies(tirsEnnemis, secondes);   
+        }
+        ennemis.erase(std::remove_if(ennemis.begin(), ennemis.end(), ennemiARetirer), ennemis.end());
+
+        tirsEnnemis.MettreAJour(secondes);                 
+
+        // Collision joueur <-> ennemis 
+        const SDL_FRect corpsJoueur = joueur.GetRect();
         for (const auto& ennemi : ennemis)
         {
             if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
@@ -208,17 +218,28 @@ int gameLoopRender(SDL_Renderer* rendu) {
             }
         }
 
-        // Partie terminée
+        // Collision joueur <-> projectiles ennemis 
+        for (auto& baguette : tirsEnnemis.Liste())
+        {
+            if (baguette.actif && seRecouvrent(corpsJoueur, baguette.rect))
+            {
+                joueur.SetLife(joueur.GetLife() - baguette.Damage());
+                baguette.actif = false;
+                break;
+            }
+        }
+
+        // Partie terminÃ©e
         if (joueur.GetLife() <= 0)
         {
-            render(rendu, plans, joueur, ennemis, cameraX); // dernière image, le pigeon sur l'ennemi
+            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX); // derniÃ¨re image, le pigeon sur l'ennemi
             SDL_Log("Game over !");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
         }
 
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, joueur, ennemis, cameraX)) break;
+        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
