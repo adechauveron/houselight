@@ -3,6 +3,7 @@
 Player::Player()
 {
 	SetPosition(60, 60, 60, 60);
+	life = 3;
 	std::cout << "Player construite\n";
 }
 

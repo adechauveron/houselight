@@ -20,6 +20,7 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 150.0f;
+	life = 3;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -48,6 +49,7 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
+	life = 5;
 }
 
 void mob3::MoveEnnemies(double secondes)
