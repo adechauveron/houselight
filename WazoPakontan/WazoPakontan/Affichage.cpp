@@ -1,4 +1,5 @@
 #include "Affichage.h"
+#include "Menus.h"
 
 static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double cameraX) {
     double decalage = std::fmod(cameraX * plan.facteur, largeur);
@@ -113,6 +114,12 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Projectile bullet;
     if (!loadFiles(rendu, plans, joueur)) return 1;
 
+    // Show Menu before anything else
+    Menu menu;
+    if (!menu.LoadFiles(rendu)) return 1;
+    MenuActions choix = menu.Run(rendu);
+    if (choix != MenuActions::Play) return choix == MenuActions::Error ? 1 : 0;
+
     double cameraX = 0;
     Uint64 precedent = SDL_GetTicksNS();
 
@@ -126,9 +133,16 @@ int gameLoopRender(SDL_Renderer* rendu) {
         SDL_Event e;
         bool Boom;
         while (SDL_PollEvent(&e)) {
-            if (e.type == SDL_EVENT_QUIT ||
-                (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE))
+            if (e.type == SDL_EVENT_QUIT)
                 return 0;
+            // Echap pauses the game and puts you in the menu
+            // Note for later : the pause might not work and can be removed
+            if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_ESCAPE && !e.key.repeat) {
+                choix = menu.Run(rendu);
+                if (choix != MenuActions::Play) return choix == MenuActions::Error ? 1 : 0;
+                //Pause
+                precedent = SDL_GetTicksNS();
+            }
            
             //ADDED BY ALEX FOR SHOOTING
             if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_C && !e.key.repeat)
