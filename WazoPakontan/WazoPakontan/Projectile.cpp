@@ -29,7 +29,6 @@ void Tirs::Tirer(float x, float y)
 	projectiles.push_back(baguette);
 }
 
-
 static bool estInactif(const Projectile& baguette)
 {
 	return !baguette.actif;
