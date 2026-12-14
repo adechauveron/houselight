@@ -114,8 +114,11 @@ int gameLoopRender(SDL_Renderer* rendu) {
     Projectile bullet;
     int score = 0;
 
-    TexteDynamique compteurTexte;
-    compteurTexte.police = TTF_OpenFont("assets/Fonts/Grapesoda.ttf", 8.0f);
+    TTF_TextEngine* engine = TTF_CreateRendererTextEngine(rendu);
+    TTF_Font* font = TTF_OpenFont("assets/Fonts/Grapesoda.ttf", 12.0f);
+    TTF_Text *scoretext = TTF_CreateText(engine, font, "Score : 0", 0);
+    char current_str[10] = "Score : 0";
+    char next_str[10];
 
     if (!loadFiles(rendu, plans, joueur)) return 1;
 
@@ -185,13 +188,14 @@ int gameLoopRender(SDL_Renderer* rendu) {
         std::cout << score;
        
         //AFFICHAGE SCORE
+        snprintf(next_str, sizeof(next_str), "Score : %d", score);
 
-        compteurTexte.mettreAJour(rendu, "Score : ", 32.0f, 32.0f);
-        SDL_SetRenderDrawColor(rendu, 30, 60, 30, 255);
-        compteurTexte.afficher(rendu);
-
-        
-        
+        if (strcmp(current_str, next_str) != 0) {
+            snprintf(current_str, sizeof(current_str), "%s", next_str);
+            TTF_SetTextString(scoretext, current_str, 0);
+        }
+        // Dessin à la position (x = 20, y = 20)
+        TTF_DrawRendererText(scoretext, 80.0f, 80.0f);
         
         // Collision joueur <-> ennemis
         for (const auto& ennemi : ennemis)
@@ -217,6 +221,5 @@ int gameLoopRender(SDL_Renderer* rendu) {
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
-    compteurTexte.nettoyer();
     return 1;
 }
