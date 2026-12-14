@@ -89,21 +89,22 @@ void parallax(double& cameraX, double secondes) {
 }
 
 // Fait apparaitre un ennemi au bord droit, a une hauteur au hasard
-static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, int numero) {
+static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
 
-    // Mob SPAWN ALEATOIRE TEMPORAIRE PARSER SOON
-    if (numero % 3 == 1)
+    switch (type)
     {
-        ennemis.push_back(std::make_unique<mob2>(rendu, departX, departY));
-    }
-    else if (numero % 3 == 2)
-    {
-        ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
-    }
-    else
+    case MobType::Mob1:
         ennemis.push_back(std::make_unique<mob>(rendu, departX, departY));
+        break;
+    case MobType::Mob2:
+        ennemis.push_back(std::make_unique<mob2>(rendu, departX, departY));
+        break;
+    case MobType::Mob3:
+        ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
+        break;
+    }
 }
 
 static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
@@ -147,7 +148,12 @@ int gameLoopRender(SDL_Renderer* rendu)
     // Apparition des ennemis
     constexpr double delaiApparition = 1.5;
     double chronoApparition = 0;
-    int nombreApparus = 0;
+    int numeroVague = 1;
+    size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
+    if (!ChargerNiveau(numeroVague)) {
+        SDL_Log("Impossible de charger la premiere vague");
+        return 1;
+    }
 
     for (;;) {
         // Events
@@ -187,10 +193,10 @@ int gameLoopRender(SDL_Renderer* rendu)
 
         //ADDED BY ALEX : ENNEMI SPAWN
         chronoApparition += secondes;
-        if (chronoApparition >= delaiApparition)
+        if (prochainMob < mobWave.size() && chronoApparition >= delaiApparition)
         {
-            chronoApparition -= delaiApparition;
-            EnnemiSpawn(rendu, ennemis, nombreApparus++);
+            chronoApparition = 0;
+            EnnemiSpawn(rendu, ennemis, mobWave[prochainMob++]);
         }
 
         for (auto& ennemi : ennemis)
@@ -239,6 +245,20 @@ int gameLoopRender(SDL_Renderer* rendu)
             SDL_Log("Game over !");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
+        }
+
+        if (prochainMob == mobWave.size() && ennemis.empty())
+        {
+            // false = pas de fichier suivant : il n'y a plus de vagues
+            if (!ChargerNiveau(++numeroVague))
+            {
+                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore);
+                SDL_Log("Victoire !"); // A changer pour le winscreen
+                SDL_Delay(1500);
+                return 0;
+            }
+            prochainMob = 0;
+            chronoApparition = 0;
         }
 
         parallax(cameraX, secondes);
