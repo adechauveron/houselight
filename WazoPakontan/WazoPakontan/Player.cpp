@@ -6,6 +6,34 @@ Player::Player()
 	std::cout << "Player construite\n";
 }
 
+<<<<<<< Updated upstream
+=======
+Player::~Player()
+{
+    for (SDL_Texture* texture : texturesVol)
+        SDL_DestroyTexture(texture);
+    if (vol)
+        IMG_FreeAnimation(vol); // Supprime l'animation de la memoire
+    std::cout << "Player detruite\n";
+}
+
+// THis shall change because too complicated for no reason
+bool Player::LoadAnimation(SDL_Renderer* rendu)
+{
+
+}
+
+void Player::Animer(double secondes)
+{
+
+}
+
+SDL_Texture* Player::GetTexture() const
+{
+    return texturesVol.empty() ? nullptr : texturesVol[imageActuelle];
+}
+
+>>>>>>> Stashed changes
 //Déjà une arme ce sera bien
 void Player::ChangeWeapon()
 {
