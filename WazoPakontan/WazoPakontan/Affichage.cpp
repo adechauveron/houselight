@@ -79,6 +79,18 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
+    // Purement pour debug, a retirer plus tards (ou pas si jamais on veut tweak le jeu)
+    // False pour le disable
+    constexpr bool AFFICHER_HITBOX = true;
+    if (AFFICHER_HITBOX) {
+        Uint8 r, g, b, a;
+        SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
+        SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
+        const SDL_FRect hitbox = joueur.GetHitbox();
+        SDL_RenderRect(rendu, &hitbox);
+        SDL_SetRenderDrawColor(rendu, r, g, b, a);
+    }
+
     // Score : par-dessus tout le reste, juste avant Present
     if (!TTF_DrawRendererText(texteScore, 65.0f, 20.0f)) return false;
 
@@ -219,10 +231,10 @@ int gameLoopRender(SDL_Renderer* rendu)
             TTF_SetTextString(texteScore, texte.c_str(), 0);
         }
         // Collision joueur <-> ennemis 
-        const SDL_FRect corpsJoueur = joueur.GetRect();
+        const SDL_FRect corpsJoueur = joueur.GetHitbox();
         for (const auto& ennemi : ennemis)
         {
-            if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
+            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
                 joueur.SetLife(0);
                 break;
