@@ -13,7 +13,6 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1),
                            entity.GetPosition(2), entity.GetPosition(3) };
-
     SDL_Texture* sprite = entity.GetTexture();
     // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
@@ -95,7 +94,6 @@ void parallax(double& cameraX, double secondes) {
 static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
-
     switch (type)
     {
     case MobType::Mob1:
@@ -119,53 +117,55 @@ static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
 
 int gameLoopRender(SDL_Renderer* rendu)
 {
+    //Initialisation
     Calques plans;
+    Menu menu;
     Player joueur;
+    Ennemis ennemis;
+    Tirs tirsEnnemis;
+    double cameraX = 0;
+    Uint64 precedent = SDL_GetTicksNS();
     int score = 0;
     int scoreAffiche = 0;
+    constexpr double delaiApparition = 2.0;
+    double chronoApparition = 0;
+    int numeroVague = 1;
+    size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
 
     TTF_TextEngine* moteurTexte = TTF_CreateRendererTextEngine(rendu);
     if (!moteurTexte) { SDL_Log("Moteur texte : %s", SDL_GetError()); return 1; }
 
     const char* base = SDL_GetBasePath();
     if (!base) { SDL_Log("Dossier du jeu : %s", SDL_GetError()); return 1; }
+   
     const std::string cheminPolice = std::string(base) + "assets/Fonts/Grapesoda.ttf";
-  
     TTF_Font* police = TTF_OpenFont(cheminPolice.c_str(), 36.0f);
     if (!police) { SDL_Log("Police : %s", SDL_GetError()); return 1; }
 
+
+    //Les Textes qui apparaissent en gameplay
     TTF_Text* texteScore = TTF_CreateText(moteurTexte, police, "Score : 0", 0);
     if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
     TTF_SetTextColor(texteScore, 255, 255, 255, 255);   
-
     TTF_Text* texteLife = TTF_CreateText(moteurTexte, police, "Life : 3", 0);
     if (!texteLife) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
     TTF_SetTextColor(texteLife, 255, 255, 255, 255);   
 
-    Ennemis ennemis;
-    Tirs tirsEnnemis;
     if (!loadFiles(rendu, plans, joueur)) return 1;
     if (!tirsEnnemis.LoadSprite(rendu, "Enemy/Fireball.png")) return 1;
 
     // Show Menu before anything else
-    Menu menu;
     if (!menu.LoadFiles(rendu)) return 1;
     MenuActions choix = menu.Run(rendu);
     if (choix != MenuActions::Play) return choix == MenuActions::Error ? 1 : 0;
 
-    double cameraX = 0;
-    Uint64 precedent = SDL_GetTicksNS();
+    
 
     // Apparition des ennemis
-    constexpr double delaiApparition = 2.0;
-    double chronoApparition = 0;
-    int numeroVague = 1;
-    size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
     if (!ChargerNiveau(numeroVague)) {
         SDL_Log("Impossible de charger la premiere vague");
         return 1;
     }
-
     for (;;) {
         // Events
         SDL_Event e;
@@ -212,7 +212,7 @@ int gameLoopRender(SDL_Renderer* rendu)
 
         for (auto& ennemi : ennemis)
         {
-            ennemi->MoveEnnemies(secondes);
+            ennemi->MoveEnnemies(rendu,secondes);
             ennemi->UpdateEnnemies(joueur.ObtainTirs(), score);
             ennemi->ShootEnnemies(tirsEnnemis, secondes);
         }
@@ -270,6 +270,7 @@ int gameLoopRender(SDL_Renderer* rendu)
                 render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
                 SDL_Delay(1500);
+                std::system("start \"\" \"C:\\Users\\adechauveron\\Documents\\GitHub\\houselight\\WazoPakontan\\WazoPakontan\\assets\\intro.mp4\"");
                 return 0;
             }
             prochainMob = 0;

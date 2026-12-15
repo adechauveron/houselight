@@ -20,7 +20,7 @@ public:
 	Ennemies();
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
-	virtual void MoveEnnemies(double secondes) = 0;
+	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) = 0;
 
 	// Tire vers la gauche selon le cooldown
 	void ShootEnnemies(Tirs& tirsEnnemis, double secondes);
@@ -38,28 +38,30 @@ class mob :public Ennemies
 {
 public:
 	mob(SDL_Renderer* rendu, float departX, float departY);
-	virtual void MoveEnnemies(double secondes) override;
+	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 };
 
 class mob2 :public Ennemies
 {
 public:
 	mob2(SDL_Renderer* rendu, float departX, float departY);
-	virtual void MoveEnnemies(double secondes) override;
+	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 };
 
 class mob3 :public Ennemies
 {
 public:
 	mob3(SDL_Renderer* rendu, float departX, float departY);
-	virtual void MoveEnnemies(double secondes) override;
+	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 };
 
 class Boss :public Ennemies
 {
 public:
-		Boss(SDL_Renderer* rendu, float departX, float departY);
-		virtual void MoveEnnemies(double secondes) override;
-		void MovementBossphase1(double secondes);
-		bool CheckCoords();
+	Projectile projectile;
+	Boss(SDL_Renderer* rendu, float departX, float departY);
+	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;		
+	void MovementBossphase1(SDL_Renderer* rendu, double secondes);
+	bool CheckCoords();
+	void UpdateBoss(SDL_Renderer* rendu);
 };

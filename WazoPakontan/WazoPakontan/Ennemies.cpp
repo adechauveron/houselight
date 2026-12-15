@@ -15,9 +15,19 @@ bool Boss::CheckCoords()
 	return false;
 }
 
-
-void Boss::MovementBossphase1(double secondes)
+void Boss::UpdateBoss(SDL_Renderer* rendu)
 {
+	SetTexture(rendu, "Enemy/boulangerMad.png");
+	vitesse = 150.0f;
+}
+
+//temporaire sniff
+void Boss::MovementBossphase1(SDL_Renderer* rendu,double secondes)
+{
+	if (life < 25)
+	{
+		UpdateBoss(rendu);
+	}
 	float min = -10.0f;
 	float max = 10.0f;
 	if (Boss::CheckCoords())
@@ -50,7 +60,7 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
-void mob::MoveEnnemies(double secondes)
+void mob::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
 	MoveStraightLine(secondes);
 }
@@ -64,7 +74,7 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	vitesse = 260.0f;
 	scoreEnnemis = 10;
 }
-void mob2::MoveEnnemies(double secondes)
+void mob2::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
 	MoveStraightLine(secondes);
 }
@@ -80,7 +90,7 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	scoreEnnemis = 100;
 }
 
-void mob3::MoveEnnemies(double secondes)
+void mob3::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
 	MoveStraightLine(secondes);
 }
@@ -125,17 +135,16 @@ void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
 {
 	life = 50;
-	SetTexture(rendu, "wazo.jfif");
+	SetTexture(rendu, "Enemy/boulanger.png");
 	scoreEnnemis = 1000;
-	SetPosition(departX, departY, tailleMob, tailleMob);
-	//le Boulanger
-	//SetTexture(rendu, "Enemy/Boulanger.png");
-}
-
-void Boss::MoveEnnemies(double secondes)
-{
-	MovementBossphase1(secondes);
 	vitesse = 75.0f;
 	directionY = 1.0f;
+	SetPosition(departX, departY, tailleMob*2, tailleMob*2);
+}
+
+void Boss::MoveEnnemies(SDL_Renderer* rendu,double secondes)
+{
+
+	MovementBossphase1(rendu,secondes);
 }
 
