@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include <array>
 #include <cmath>
 #include <string>
@@ -15,6 +16,7 @@ struct Calque {
     double facteur = 0.0;
     SDL_Texture* texture = nullptr;
 };
+
 
 inline constexpr int largeur = 1500;
 inline constexpr int hauteur = 800;

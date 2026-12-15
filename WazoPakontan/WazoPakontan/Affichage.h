@@ -3,6 +3,7 @@
 #include "Entity.h"
 #include "Player.h"
 #include "Ennemies.h"
+#include "Menus.h"
 #include "Levels.h"
 
 
@@ -16,6 +17,7 @@ using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur);
 void parallax(double& cameraX, double secondes);
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
-    const Ennemis& ennemis, double cameraX);
+    const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX,
+    TTF_Text* texteScore);
 // boucle qui affiche tout
 int gameLoopRender(SDL_Renderer* rendu);

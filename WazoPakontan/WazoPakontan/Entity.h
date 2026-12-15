@@ -27,7 +27,7 @@ public:
 	SDL_FRect GetRect() const { return { x, y, w, h }; }
 
 	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
-	SDL_Texture* GetTexture() const;
+	virtual SDL_Texture* GetTexture() const;
 
 	//Setters
 	void SetLife(int health);

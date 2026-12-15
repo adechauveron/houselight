@@ -9,6 +9,7 @@ void Ennemies::MoveStraightLine(double secondes)
 Ennemies::Ennemies()
 {
 	std::cout << "Ennemies construite\n";
+	chronoTir = SDL_randf() * delaiTir;
 }
 
 
@@ -19,6 +20,8 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 150.0f;
+	life = 3;
+	scoreEnnemis = 50;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -34,6 +37,7 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 260.0f;
+	scoreEnnemis = 10;
 }
 void mob2::MoveEnnemies(double secondes)
 {
@@ -47,6 +51,8 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
+	life = 5;
+	scoreEnnemis = 100;
 }
 
 void mob3::MoveEnnemies(double secondes)
@@ -56,14 +62,21 @@ void mob3::MoveEnnemies(double secondes)
 
 //Utilise la fonction commune
 
-void Ennemies::ShootEnnemies(Projectile& bullet)
+void Ennemies::ShootEnnemies(Tirs& tirsEnnemis, double secondes)
 {
-	Shoot(bullet);
+	// Pas de tir tant que le mob n'est pas entièrement à l'écran
+	if (x + w > largeur || x < 0.0f) return;
+
+	chronoTir += static_cast<float>(secondes);
+	if (chronoTir < delaiTir) return;
+	chronoTir = 0.0f;
+
+	tirsEnnemis.Tirer(x, y + h / 2.0f, -1.0f);
 }
 
 //Si Ennemis tués ou en bord de map TEMPORAIRE
 
-void Ennemies::UpdateEnnemies(Tirs& tirs)
+void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 {
 	if (x + w < 0.0f || x > largeur || y + h < 0.0f || y > hauteur)
 		life = 0;
@@ -74,9 +87,21 @@ void Ennemies::UpdateEnnemies(Tirs& tirs)
 		if (baguette.actif && seRecouvrent(corps, baguette.rect))
 		{
 			life -= baguette.Damage();
+			if (life <= 0)
+			{
+				score += scoreEnnemis;
+			}
 			baguette.actif = false;   
 			break;
 		}
 	}
 }
 
+Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
+{
+	life = 50;
+	scoreEnnemis = 1000;
+	SetPosition(departX, departY, tailleMob, tailleMob);
+	//le Boulanger
+	//SetTexture(rendu, "Enemy/Boulanger.png");
+}
