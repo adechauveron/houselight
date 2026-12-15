@@ -15,6 +15,7 @@ Player::~Player()
         IMG_FreeAnimation(vol); // Supprime l'animation de la memoire
     std::cout << "Player detruite\n";
 }
+
 bool Player::LoadAnimation(SDL_Renderer* rendu)
 {
     constexpr int nombreImages = 6;

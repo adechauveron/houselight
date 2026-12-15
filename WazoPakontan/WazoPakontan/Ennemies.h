@@ -15,6 +15,7 @@ protected:
 
 	void MoveStraightLine(double secondes);
 
+
 public:
 	Ennemies();
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
@@ -58,4 +59,7 @@ class Boss :public Ennemies
 {
 public:
 		Boss(SDL_Renderer* rendu, float departX, float departY);
+		virtual void MoveEnnemies(double secondes) override;
+		void MovementBossphase1(double secondes);
+		bool CheckCoords();
 };

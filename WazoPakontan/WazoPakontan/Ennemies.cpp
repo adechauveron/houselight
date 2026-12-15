@@ -6,6 +6,31 @@ void Ennemies::MoveStraightLine(double secondes)
 	y += static_cast<float>(directionY * vitesse * secondes);
 }
 
+bool Boss::CheckCoords()
+{
+	if (100.0f <=y && y<=700.0f)
+	{
+		return true;
+	}
+	return false;
+}
+
+
+void Boss::MovementBossphase1(double secondes)
+{
+	float min = -10.0f;
+	float max = 10.0f;
+	if (Boss::CheckCoords())
+	{
+		directionY = min+SDL_rand(max -min +1.0f);
+		y += static_cast<float>(directionY * vitesse * secondes);
+	}
+	else
+	{
+		y = SDL_rand(600.0f - 100.0f + 1.0f);
+	}
+}
+
 Ennemies::Ennemies()
 {
 	std::cout << "Ennemies construite\n";
@@ -100,8 +125,17 @@ void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
 {
 	life = 50;
+	SetTexture(rendu, "wazo.jfif");
 	scoreEnnemis = 1000;
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	//le Boulanger
 	//SetTexture(rendu, "Enemy/Boulanger.png");
 }
+
+void Boss::MoveEnnemies(double secondes)
+{
+	MovementBossphase1(secondes);
+	vitesse = 75.0f;
+	directionY = 1.0f;
+}
+

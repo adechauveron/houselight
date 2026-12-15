@@ -18,7 +18,6 @@ class Player:public Entity
 public:
 	Player();
 	virtual ~Player();
-
 	bool LoadAnimation(SDL_Renderer* rendu);
 	SDL_Texture* GetTexture() const override;
 	//Fonctions Utiles

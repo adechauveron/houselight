@@ -64,7 +64,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
 
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX,
-    TTF_Text* texteScore) {
+    TTF_Text* texteScore, TTF_Text* texteLife) {
 
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
@@ -79,8 +79,10 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
-    // Score : par-dessus tout le reste, juste avant Present
-    if (!TTF_DrawRendererText(texteScore, 65.0f, 20.0f)) return false;
+    // Score:
+    if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
+    //Life:
+    if (!TTF_DrawRendererText(texteLife, 50.0f, 10.0f)) return false;
 
     return SDL_RenderPresent(rendu);
 }
@@ -104,6 +106,9 @@ static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
         break;
     case MobType::Mob3:
         ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
+        break;
+    case MobType::Boss:
+        ennemis.push_back(std::make_unique<Boss>(rendu, 1000, 400));
         break;
     }
 }
@@ -131,7 +136,11 @@ int gameLoopRender(SDL_Renderer* rendu)
 
     TTF_Text* texteScore = TTF_CreateText(moteurTexte, police, "Score : 0", 0);
     if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
-    TTF_SetTextColor(texteScore, 255, 255, 255, 255);   // blanc
+    TTF_SetTextColor(texteScore, 255, 255, 255, 255);   
+
+    TTF_Text* texteLife = TTF_CreateText(moteurTexte, police, "Life : 3", 0);
+    if (!texteLife) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
+    TTF_SetTextColor(texteLife, 255, 255, 255, 255);   
 
     Ennemis ennemis;
     Tirs tirsEnnemis;
@@ -148,7 +157,7 @@ int gameLoopRender(SDL_Renderer* rendu)
     Uint64 precedent = SDL_GetTicksNS();
 
     // Apparition des ennemis
-    constexpr double delaiApparition = 1.5;
+    constexpr double delaiApparition = 2.0;
     double chronoApparition = 0;
     int numeroVague = 1;
     size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
@@ -224,7 +233,9 @@ int gameLoopRender(SDL_Renderer* rendu)
         {
             if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
             {
-                joueur.SetLife(0);
+                joueur.SetLife((joueur.GetLife() - 1));
+                const std::string texte = "Life : " + std::to_string(joueur.GetLife());
+                TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
             }
         }
@@ -236,6 +247,8 @@ int gameLoopRender(SDL_Renderer* rendu)
             {
                 joueur.SetLife(joueur.GetLife() - baguette.Damage());
                 baguette.actif = false;
+                const std::string texte = "Life : " + std::to_string(joueur.GetLife());
+                TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
             }
         }
@@ -243,7 +256,7 @@ int gameLoopRender(SDL_Renderer* rendu)
         // Partie terminée
         if (joueur.GetLife() <= 0)
         {
-            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore);
+            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
             SDL_Log("Game over !");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
@@ -254,7 +267,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             // false = pas de fichier suivant : il n'y a plus de vagues
             if (!ChargerNiveau(++numeroVague))
             {
-                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore);
+                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
                 SDL_Delay(1500);
                 return 0;
@@ -264,11 +277,12 @@ int gameLoopRender(SDL_Renderer* rendu)
         }
 
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore)) break;
+        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
     TTF_DestroyText(texteScore);
+    TTF_DestroyText(texteLife);
     TTF_CloseFont(police);
     TTF_DestroyRendererTextEngine(moteurTexte);
     return 1;
