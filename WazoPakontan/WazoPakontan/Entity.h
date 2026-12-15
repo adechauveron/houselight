@@ -28,6 +28,8 @@ public:
 
 	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
 	virtual SDL_Texture* GetTexture() const;
+	// Le rectangle ou on dessine la texture
+	virtual const SDL_FRect* GetSourceRect() const { return nullptr; }
 
 	//Setters
 	void SetLife(int health);

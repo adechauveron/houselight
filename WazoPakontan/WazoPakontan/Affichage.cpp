@@ -18,7 +18,7 @@ static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
 
-    return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
+    return SDL_RenderTexture(rendu, sprite, entity.GetSourceRect(), &destination);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
