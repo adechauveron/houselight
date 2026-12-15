@@ -103,18 +103,19 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Dev\SDL3\include;C:\Dev\SDL3_image\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Dev\SDL3\include;C:\Dev\SDL3_image\include;C:\Dev\SDL3_ttf\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Dev\SDL3\lib\x64;C:\Dev\SDL3_image\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\Dev\SDL3\lib\x64;C:\Dev\SDL3_image\lib\x64;C:\Dev\SDL3_ttf\lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL3.lib;SDL3_image.lib;SDL3_ttf.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>copy /Y "C:\Dev\SDL3\lib\x64\SDL3.dll" "$(TargetDir)SDL3.dll"
 copy /Y "C:\Dev\SDL3_image\lib\x64\SDL3_image.dll" "$(TargetDir)SDL3_image.dll"
-xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
+xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"
+copy /Y "C:\Dev\SDL3_ttf\lib\x64\SDL3_ttf.dll" "$(TargetDir)SDL3_ttf.dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">

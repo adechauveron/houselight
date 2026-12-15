@@ -8,6 +8,11 @@ int main(int, char**) {
         SDL_Log("Initialisation : %s", SDL_GetError());
         return 1;
     }
+    if (!TTF_Init())
+    {
+        SDL_Log("Initialisation : %s", SDL_GetError());
+        return 1;
+    }
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
     if (!SDL_CreateWindowAndRenderer("Wazo Pakontan",
@@ -21,6 +26,7 @@ int main(int, char**) {
 
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);
+    TTF_Quit();
     SDL_Quit();
     return resultat;
 }
