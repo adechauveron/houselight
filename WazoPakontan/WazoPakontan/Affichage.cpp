@@ -13,7 +13,6 @@ static bool dessinerCalque(SDL_Renderer* rendu, const Calque& plan, double camer
 static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     SDL_FRect destination{ entity.GetPosition(0), entity.GetPosition(1),
                            entity.GetPosition(2), entity.GetPosition(3) };
-
     SDL_Texture* sprite = entity.GetTexture();
     // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
@@ -64,7 +63,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
 
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX,
-    TTF_Text* texteScore) {
+    TTF_Text* texteScore, TTF_Text* texteLife) {
 
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
@@ -79,20 +78,10 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
-    // Purement pour debug, a retirer plus tards (ou pas si jamais on veut tweak le jeu)
-    // False pour le disable
-    constexpr bool AFFICHER_HITBOX = true;
-    if (AFFICHER_HITBOX) {
-        Uint8 r, g, b, a;
-        SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
-        SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        const SDL_FRect hitbox = joueur.GetHitbox();
-        SDL_RenderRect(rendu, &hitbox);
-        SDL_SetRenderDrawColor(rendu, r, g, b, a);
-    }
-
-    // Score : par-dessus tout le reste, juste avant Present
-    if (!TTF_DrawRendererText(texteScore, 65.0f, 20.0f)) return false;
+    // Score:
+    if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
+    //Life:
+    if (!TTF_DrawRendererText(texteLife, 50.0f, 10.0f)) return false;
 
     return SDL_RenderPresent(rendu);
 }
@@ -105,7 +94,6 @@ void parallax(double& cameraX, double secondes) {
 static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
     const float departX = static_cast<float>(largeur);
     const float departY = static_cast<float>(SDL_rand(hauteur - static_cast<int>(tailleMob)));
-
     switch (type)
     {
     case MobType::Mob1:
@@ -117,6 +105,9 @@ static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
     case MobType::Mob3:
         ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
         break;
+    case MobType::Boss:
+        ennemis.push_back(std::make_unique<Boss>(rendu, 1000, 400));
+        break;
     }
 }
 
@@ -126,49 +117,55 @@ static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
 
 int gameLoopRender(SDL_Renderer* rendu)
 {
+    //Initialisation
     Calques plans;
+    Menu menu;
     Player joueur;
+    Ennemis ennemis;
+    Tirs tirsEnnemis;
+    double cameraX = 0;
+    Uint64 precedent = SDL_GetTicksNS();
     int score = 0;
     int scoreAffiche = 0;
+    constexpr double delaiApparition = 2.0;
+    double chronoApparition = 0;
+    int numeroVague = 1;
+    size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
 
     TTF_TextEngine* moteurTexte = TTF_CreateRendererTextEngine(rendu);
     if (!moteurTexte) { SDL_Log("Moteur texte : %s", SDL_GetError()); return 1; }
 
     const char* base = SDL_GetBasePath();
     if (!base) { SDL_Log("Dossier du jeu : %s", SDL_GetError()); return 1; }
+   
     const std::string cheminPolice = std::string(base) + "assets/Fonts/Grapesoda.ttf";
-  
     TTF_Font* police = TTF_OpenFont(cheminPolice.c_str(), 36.0f);
     if (!police) { SDL_Log("Police : %s", SDL_GetError()); return 1; }
 
+
+    //Les Textes qui apparaissent en gameplay
     TTF_Text* texteScore = TTF_CreateText(moteurTexte, police, "Score : 0", 0);
     if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
-    TTF_SetTextColor(texteScore, 255, 255, 255, 255);   // blanc
+    TTF_SetTextColor(texteScore, 255, 255, 255, 255);   
+    TTF_Text* texteLife = TTF_CreateText(moteurTexte, police, "Life : 3", 0);
+    if (!texteLife) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
+    TTF_SetTextColor(texteLife, 255, 255, 255, 255);   
 
-    Ennemis ennemis;
-    Tirs tirsEnnemis;
     if (!loadFiles(rendu, plans, joueur)) return 1;
     if (!tirsEnnemis.LoadSprite(rendu, "Enemy/Fireball.png")) return 1;
 
     // Show Menu before anything else
-    Menu menu;
     if (!menu.LoadFiles(rendu)) return 1;
     MenuActions choix = menu.Run(rendu);
     if (choix != MenuActions::Play) return choix == MenuActions::Error ? 1 : 0;
 
-    double cameraX = 0;
-    Uint64 precedent = SDL_GetTicksNS();
+    
 
     // Apparition des ennemis
-    constexpr double delaiApparition = 1.5;
-    double chronoApparition = 0;
-    int numeroVague = 1;
-    size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
     if (!ChargerNiveau(numeroVague)) {
         SDL_Log("Impossible de charger la premiere vague");
         return 1;
     }
-
     for (;;) {
         // Events
         SDL_Event e;
@@ -215,7 +212,7 @@ int gameLoopRender(SDL_Renderer* rendu)
 
         for (auto& ennemi : ennemis)
         {
-            ennemi->MoveEnnemies(secondes);
+            ennemi->MoveEnnemies(rendu,secondes);
             ennemi->UpdateEnnemies(joueur.ObtainTirs(), score);
             ennemi->ShootEnnemies(tirsEnnemis, secondes);
         }
@@ -236,7 +233,9 @@ int gameLoopRender(SDL_Renderer* rendu)
         {
             if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
-                joueur.SetLife(0);
+                joueur.SetLife((joueur.GetLife() - 1));
+                const std::string texte = "Life : " + std::to_string(joueur.GetLife());
+                TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
             }
         }
@@ -248,6 +247,8 @@ int gameLoopRender(SDL_Renderer* rendu)
             {
                 joueur.SetLife(joueur.GetLife() - baguette.Damage());
                 baguette.actif = false;
+                const std::string texte = "Life : " + std::to_string(joueur.GetLife());
+                TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
             }
         }
@@ -255,7 +256,7 @@ int gameLoopRender(SDL_Renderer* rendu)
         // Partie terminée
         if (joueur.GetLife() <= 0)
         {
-            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore);
+            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
             SDL_Log("Game over !");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
@@ -266,9 +267,10 @@ int gameLoopRender(SDL_Renderer* rendu)
             // false = pas de fichier suivant : il n'y a plus de vagues
             if (!ChargerNiveau(++numeroVague))
             {
-                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore);
+                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
                 SDL_Delay(1500);
+                std::system("start \"\" \"C:\\Users\\adechauveron\\Documents\\GitHub\\houselight\\WazoPakontan\\WazoPakontan\\assets\\intro.mp4\"");
                 return 0;
             }
             prochainMob = 0;
@@ -276,11 +278,12 @@ int gameLoopRender(SDL_Renderer* rendu)
         }
 
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore)) break;
+        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
     TTF_DestroyText(texteScore);
+    TTF_DestroyText(texteLife);
     TTF_CloseFont(police);
     TTF_DestroyRendererTextEngine(moteurTexte);
     return 1;

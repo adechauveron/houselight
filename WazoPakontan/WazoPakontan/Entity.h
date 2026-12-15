@@ -24,8 +24,7 @@ public:
 	int GetLife();
 	int GetDamage();
 	float GetPosition(int index);
-	SDL_FRect GetRect() const { return { x, y, w, h }; }
-	virtual SDL_FRect GetHitbox() const { return GetRect(); } // histoire de fix la hitbox du joueur
+	virtual SDL_FRect GetRect() const { return { x, y, w, h }; }
 
 	SDL_Texture* SetTexture(SDL_Renderer* rendu, const char* fichier);
 	virtual SDL_Texture* GetTexture() const;

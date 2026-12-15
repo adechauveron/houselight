@@ -71,6 +71,9 @@ bool ChargerNiveau(int numero)
 		case 3:
 			nouveaux_mobs.push_back(MobType::Mob3);
 			break;
+		case 4:
+			nouveaux_mobs.push_back(MobType::Boss);
+			break;
 		default:
 			std::cerr << "Erreur : caractere invalide '" << c << "' dans " << chemin << '\n';
 			return false;

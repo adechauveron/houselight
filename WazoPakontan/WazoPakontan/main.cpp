@@ -15,6 +15,7 @@ int main(int, char**) {
     }
     SDL_Window* fenetre = nullptr;
     SDL_Renderer* rendu = nullptr;
+
     if (!SDL_CreateWindowAndRenderer("Wazo Pakontan",
         largeur, hauteur, 0, &fenetre, &rendu)) {
         SDL_Log("Fenetre : %s", SDL_GetError());
@@ -24,6 +25,7 @@ int main(int, char**) {
     
     const int resultat = gameLoopRender(rendu);
 
+    
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);
     TTF_Quit();
