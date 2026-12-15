@@ -43,14 +43,36 @@ void Tirs::Tirer(float x, float y, float direction)
 	projectiles.push_back(baguette);
 }
 
-bool Tirs::DessinerProjectile(SDL_Renderer* rendu, Uint8 r, Uint8 g, Uint8 b) const
+Tirs::~Tirs()
 {
-	if (projectiles.empty()) return true;
+	if (texture)
+		SDL_DestroyTexture(texture);
+}
 
-	SDL_SetRenderDrawColor(rendu, r, g, b, 255);
+bool Tirs::LoadSprite(SDL_Renderer* rendu, const std::string& fichier)
+{
+	const char* base = SDL_GetBasePath();
+	if (!base) {
+		SDL_Log("Dossier du jeu : %s", SDL_GetError());
+		return false;
+	}
+
+	const std::string chemin = std::string(base) + "assets/" + fichier;
+	texture = IMG_LoadTexture(rendu, chemin.c_str());
+	if (!texture) {
+		SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError());
+		return false;
+	}
+	SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST); // pixels nets
+	return true;
+}
+
+bool Tirs::DessinerProjectile(SDL_Renderer* rendu) const
+{
+	const SDL_FRect source{ 0.0f, 6.0f, 32.0f, 20.0f }; // 6.0f et 20.0f sont pour les parties vides du sprite
 	for (const auto& baguette : projectiles)
 	{
-		if (!SDL_RenderFillRect(rendu, &baguette.rect)) return false;
+		if (!SDL_RenderTexture(rendu, texture, &source, &baguette.rect)) return false;
 	}
 	return true;
 }

@@ -44,6 +44,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
     // Le joueur (le pigeon)
     joueur.SetPosition(368.0f, 268.0f, 128.0f, 128.0f);
     if (!joueur.LoadAnimation(rendu)) return false;
+    if (!joueur.ObtainTirs().LoadSprite(rendu, "Pigeon_MainChr/Fireball.png")) return false;
 
     const char* base = SDL_GetBasePath();
     if (!base) {
@@ -74,7 +75,7 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
         if (!dessinerEntity(rendu, *ennemi)) return false;
     }
 
-    if (!tirsEnnemis.DessinerProjectile(rendu, 255, 40, 40)) return false;
+    if (!tirsEnnemis.DessinerProjectile(rendu)) return false;
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
@@ -135,6 +136,7 @@ int gameLoopRender(SDL_Renderer* rendu)
     Ennemis ennemis;
     Tirs tirsEnnemis;
     if (!loadFiles(rendu, plans, joueur)) return 1;
+    if (!tirsEnnemis.LoadSprite(rendu, "Enemy/Fireball.png")) return 1;
 
     // Show Menu before anything else
     Menu menu;
