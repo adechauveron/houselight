@@ -21,7 +21,7 @@ public:
 	virtual ~Ennemies() { std::cout << "Ennemies detruite\n"; }
 
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) = 0;
-
+	SDL_FRect GetRect() const override;
 	// Tire vers la gauche selon le cooldown
 	void ShootEnnemies(Tirs& tirsEnnemis, double secondes);
 

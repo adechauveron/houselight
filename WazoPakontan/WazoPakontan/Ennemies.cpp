@@ -65,6 +65,16 @@ void mob::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 	MoveStraightLine(secondes);
 }
 
+SDL_FRect Ennemies::GetRect() const
+{
+	constexpr float ratio = 0.7f;
+
+	float hitboxw = w * ratio;
+	float hitboxh = h * ratio;
+
+	return { x + (w - hitboxw) / 2.0f,y + (h - hitboxh) / 2.0f, hitboxw, hitboxh };
+}
+
 mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 {
 	SetTexture(rendu, "Enemy/Croissant.png");

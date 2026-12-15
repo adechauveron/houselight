@@ -82,6 +82,16 @@ void Player::MovePlayer(double secondes, int dx, int dy)
 	Move(secondes, dx, dy);
 }
 
+SDL_FRect Player::GetRect() const
+{
+	constexpr float ratio = 0.4f; 
+
+    float hitboxw = w * ratio;
+    float hitboxh = h * ratio;
+
+    return { x + (w - hitboxw) / 2.0f,y + (h - hitboxh) / 2.0f, hitboxw, hitboxh };
+}
+
 
 //Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
 
