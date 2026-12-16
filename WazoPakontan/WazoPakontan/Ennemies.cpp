@@ -33,7 +33,12 @@ void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 //temporaire sniff
 void Boss::MovementBoss(SDL_Renderer* rendu,double secondes)
 {
-	if (life < 25)
+	if (life < 50) 
+	{
+		UpdateBoss(rendu, 1);
+	}
+
+	else if (life < 25)
 	{
 		UpdateBoss(rendu, 2);
 	}
@@ -171,7 +176,7 @@ void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 
 Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
 {
-	life = 50;
+	life = 75;
 	SetTexture(rendu, "Enemy/boulanger.png");
 	scoreEnnemis = 1000;
 	vitesse = 75.0f;
