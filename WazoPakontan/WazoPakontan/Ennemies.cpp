@@ -6,14 +6,7 @@ void Ennemies::MoveStraightLine(double secondes)
 	y += static_cast<float>(directionY * vitesse * secondes);
 }
 
-bool Boss::CheckCoords()
-{
-	if (25.0f <=y && y<=750.0f)
-	{
-		return true;
-	}
-	return false;
-}
+
 
 void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 {
@@ -30,28 +23,37 @@ void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 	return;
 }
 
-//temporaire sniff
-void Boss::MovementBoss(SDL_Renderer* rendu,double secondes)
+void Boss::MovementBoss(SDL_Renderer * rendu, double secondes)
 {
-	if (life < 50) 
+	
+	if (life < 25)
+	{
+		UpdateBoss(rendu, 2);
+	}
+	else if (life < 50)
 	{
 		UpdateBoss(rendu, 1);
 	}
 
-	else if (life < 25)
+
+	chronoChangement -= static_cast<float>(secondes);
+	if (chronoChangement <= 0.0f)
 	{
-		UpdateBoss(rendu, 2);
+		if (SDL_randf() < 0.5f)
+			directionY = -directionY;
+		chronoChangement = 0.3f + SDL_randf() * 1.2f;
 	}
-	float min = -10.0f;
-	float max = 10.0f;
-	if (Boss::CheckCoords())
+	y += directionY * vitesse * static_cast<float>(secondes);
+
+	if (y <= 0.0f)
 	{
-		directionY = min+SDL_rand(max -min +1.0f);
-		y += static_cast<float>(directionY * vitesse * secondes);
+		y = 0.0f;
+		directionY = 1.0f;
 	}
-	else
+	else if (y >= hauteur - h)
 	{
-		y = SDL_rand(600.0f - 100.0f + 1.0f);
+		y = hauteur - h;
+		directionY = -1.0f;
 	}
 }
 
@@ -183,7 +185,7 @@ Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
 	vitesse = 75.0f;
 	delaiTir = 1.5f;
 	directionY = 1.0f;
-	SetPosition(departX, departY, tailleMob*2, tailleMob*2);
+	SetPosition(departX, departY, tailleMob * 2, tailleMob * 2);
 }
 
 void Boss::MoveEnnemies(SDL_Renderer* rendu,double secondes)
