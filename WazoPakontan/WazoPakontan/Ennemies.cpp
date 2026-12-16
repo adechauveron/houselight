@@ -98,7 +98,7 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
-	vitesse = 250.0f;
+	vitesse = 200.0f;
 	scoreEnnemis = 25;
 	delaiTir = 2.5f;
 	life = 3;
@@ -116,7 +116,7 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionY = 0.0f;
 	vitesse = 50.0f;
 	delaiTir = 1.7f;
-	life = 6;
+	life = 5;
 	scoreEnnemis = 50;
 	
 }
@@ -130,7 +130,7 @@ void mob3::MoveMacaron(double secondes)
 {
 	if (x <= stop)
 	{
-		delaiTir = 0.9;
+		delaiTir = 0.9f;
 		return;
 	}
 	else
