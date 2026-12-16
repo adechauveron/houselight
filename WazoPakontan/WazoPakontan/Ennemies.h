@@ -67,5 +67,5 @@ public:
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;		
 	void MovementBoss(SDL_Renderer* rendu, double secondes);
 	bool CheckCoords();
-	void UpdateBoss(SDL_Renderer* rendu);
+	void UpdateBoss(SDL_Renderer* rendu, int phase);
 };

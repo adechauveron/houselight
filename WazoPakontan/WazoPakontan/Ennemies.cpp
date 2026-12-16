@@ -15,11 +15,19 @@ bool Boss::CheckCoords()
 	return false;
 }
 
-void Boss::UpdateBoss(SDL_Renderer* rendu)
+void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 {
-	SetTexture(rendu, "Enemy/boulangerMad.png");
-	vitesse = 150.0f;
-	delaiTir = 0.45f;
+	if (phase == 1) {
+		SetTexture(rendu, "Enemy/boulangerMid.png");
+		vitesse = 115.0f;
+		delaiTir = 0.65f;
+	}
+	else if (phase == 2) {
+		SetTexture(rendu, "Enemy/boulangerMad.png");
+		vitesse = 150.0f;
+		delaiTir = 0.40f;
+	}
+	return;
 }
 
 //temporaire sniff
@@ -27,7 +35,7 @@ void Boss::MovementBoss(SDL_Renderer* rendu,double secondes)
 {
 	if (life < 25)
 	{
-		UpdateBoss(rendu);
+		UpdateBoss(rendu, 2);
 	}
 	float min = -10.0f;
 	float max = 10.0f;
