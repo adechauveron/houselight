@@ -63,7 +63,7 @@ bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
 
 bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     const Ennemis& ennemis, const Tirs& tirsEnnemis, double cameraX,
-    TTF_Text* texteScore, TTF_Text* texteLife) {
+    TTF_Text* texteScore, TTF_Text* texteLife, TTF_Text* texteWave) {
 
     if (!SDL_RenderClear(rendu)) return false;
     for (const auto& plan : plans) {
@@ -78,6 +78,8 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
+    //Wave:
+    if (!TTF_DrawRendererText(texteWave, 350.0f, 10.0f)) return false;
     // Score:
     if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
     //Life:
@@ -176,6 +178,9 @@ int gameLoopRender(SDL_Renderer* rendu)
 
 
     //Les Textes qui apparaissent en gameplay
+    TTF_Text* texteWave = TTF_CreateText(moteurTexte, police, "Wave : 1", 0);
+    if (!texteWave) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
+    TTF_SetTextColor(texteWave, 255, 255, 255, 255);
     TTF_Text* texteScore = TTF_CreateText(moteurTexte, police, "Score : 0", 0);
     if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
     TTF_SetTextColor(texteScore, 255, 255, 255, 255);   
@@ -293,7 +298,7 @@ int gameLoopRender(SDL_Renderer* rendu)
         // Partie terminée
         if (joueur.GetLife() <= 0)
         {
-            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
+            render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
             SDL_Log("Game over !");
             AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png");
             SDL_Delay(1500);                                // on laisse le temps de voir
@@ -305,23 +310,26 @@ int gameLoopRender(SDL_Renderer* rendu)
             // false = pas de fichier suivant : il n'y a plus de vagues
             if (!ChargerNiveau(++numeroVague))
             {
-                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
+                render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
                 AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png");
                 SDL_Delay(1500);
                 return 0;
             }
+            const std::string texte = "Wave : " + std::to_string(numeroVague);
+            TTF_SetTextString(texteWave, texte.c_str(), 0);
             prochainMob = 0;
             chronoApparition = 0;
         }
 
         parallax(cameraX, secondes);
-        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife)) break;
+        if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave)) break;
         SDL_Delay(8);
     }
     SDL_Log("Dessin : %s", SDL_GetError());
     TTF_DestroyText(texteScore);
     TTF_DestroyText(texteLife);
+    TTF_DestroyText(texteWave);
     TTF_CloseFont(police);
     TTF_DestroyRendererTextEngine(moteurTexte);
     return 1;
