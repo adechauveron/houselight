@@ -127,6 +127,39 @@ static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
     return ennemi->GetLife() <= 0;
 }
 
+static bool AfficherEcranFin(SDL_Renderer* rendu, const char* fichier, double duree = 10.0)
+{
+    const char* base = SDL_GetBasePath();
+    if (!base) { SDL_Log("Dossier du jeu : %s", SDL_GetError()); return false; }
+
+    const std::string chemin = std::string(base) + fichier;
+    SDL_Texture* texture = IMG_LoadTexture(rendu, chemin.c_str());
+    if (!texture) { SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError()); return false; }
+
+    const SDL_FRect ecran{ 0.0f, 0.0f, static_cast<float>(largeur), static_cast<float>(hauteur) };
+    const Uint64 debut = SDL_GetTicksNS();
+    const Uint64 dureeNS = static_cast<Uint64>(duree * 1.0e9);
+    while (SDL_GetTicksNS() - debut < dureeNS)
+    {
+        SDL_Event e;
+        while (SDL_PollEvent(&e))
+        {
+            if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat))
+            {
+                SDL_DestroyTexture(texture);
+                return true;
+            }
+        }
+        SDL_SetRenderDrawColor(rendu, 0, 0, 0, 255);
+        SDL_RenderClear(rendu);
+        SDL_RenderTexture(rendu, texture, nullptr, &ecran);
+        SDL_RenderPresent(rendu);
+        SDL_Delay(16);
+    }
+    SDL_DestroyTexture(texture);
+    return true;
+}
+
 int gameLoopRender(SDL_Renderer* rendu)
 {
     //Initialisation
@@ -240,10 +273,10 @@ int gameLoopRender(SDL_Renderer* rendu)
             TTF_SetTextString(texteScore, texte.c_str(), 0);
         }
         // Collision joueur <-> ennemis 
-        const SDL_FRect corpsJoueur = joueur.GetRect();
+        const SDL_FRect corpsJoueur = joueur.GetHitbox();
         for (const auto& ennemi : ennemis)
         {
-            if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
+            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
                 joueur.SetLife((joueur.GetLife() - 1));
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
@@ -270,6 +303,7 @@ int gameLoopRender(SDL_Renderer* rendu)
         {
             render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
             SDL_Log("Game over !");
+            AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
         }
@@ -281,6 +315,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             {
                 render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
+                AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png");
                 SDL_Delay(1500);
                 return 0;
             }

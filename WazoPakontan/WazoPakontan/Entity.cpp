@@ -49,7 +49,7 @@ void Entity::Move(double secondes, int dx, int dy)
 	//Si aucune touche
 	if (norme == 0) return; 
 
-	constexpr double vitesse = 300.0; // pixels par seconde
+	constexpr double vitesse = 450.0; // pixels par seconde
 
 	// On divise par la norme pour ne pas aller plus vite en diagonale (obtenu après test)
 	x += static_cast<float>(dx / norme * vitesse * secondes);

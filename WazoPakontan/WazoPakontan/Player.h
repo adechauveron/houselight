@@ -30,6 +30,12 @@ public:
 	void ChangeWeapon();
 	void MovePlayer(double secondes, int dx, int dy);
 	SDL_FRect GetRect() const override;
+	SDL_FRect GetHitbox() const override
+	{
+		const float ex = w / LARGEUR_FRAME;
+		const float ey = h / HAUTEUR_FRAME;
+		return { x + HITBOX_X * ex, y + HITBOX_Y * ey, HITBOX_W * ex, HITBOX_H * ey };
+	}
 	//Tirs du joueurs
 	void ShootPlayer();
 	//POUR L'INSTANT UPDATE LES TIRS
