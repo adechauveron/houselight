@@ -8,7 +8,7 @@ void Ennemies::MoveStraightLine(double secondes)
 
 bool Boss::CheckCoords()
 {
-	if (100.0f <=y && y<=700.0f)
+	if (25.0f <=y && y<=750.0f)
 	{
 		return true;
 	}
@@ -23,7 +23,7 @@ void Boss::UpdateBoss(SDL_Renderer* rendu)
 }
 
 //temporaire sniff
-void Boss::MovementBossphase1(SDL_Renderer* rendu,double secondes)
+void Boss::MovementBoss(SDL_Renderer* rendu,double secondes)
 {
 	if (life < 25)
 	{
@@ -54,10 +54,11 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	SetTexture(rendu, "Enemy/Bread.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
-	directionY = 0.0f;
+	directionY = courbe;
 	vitesse = 150.0f;
-	life = 3;
-	scoreEnnemis = 50;
+	life = 1;
+	scoreEnnemis = 100;
+	delaiTir = 0.7f;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -82,8 +83,10 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
-	vitesse = 260.0f;
-	scoreEnnemis = 10;
+	vitesse = 250.0f;
+	scoreEnnemis = 25;
+	delaiTir = 2.5f;
+	life = 2;
 }
 void mob2::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
@@ -97,14 +100,29 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
+	delaiTir = 1.8f;
 	life = 5;
-	scoreEnnemis = 100;
+	scoreEnnemis = 50;
+	
 }
 
 void mob3::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
-	MoveStraightLine(secondes);
+	MoveMacaron(secondes);
 }
+
+void mob3::MoveMacaron(double secondes)
+{
+	if (x <= stop)
+	{
+		return;
+	}
+	else
+	{
+		x += static_cast<float>(directionX * vitesse * secondes);
+	}
+}
+
 
 //Utilise la fonction commune
 
@@ -149,13 +167,13 @@ Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
 	SetTexture(rendu, "Enemy/boulanger.png");
 	scoreEnnemis = 1000;
 	vitesse = 75.0f;
+	delaiTir = 1.5f;
 	directionY = 1.0f;
 	SetPosition(departX, departY, tailleMob*2, tailleMob*2);
 }
 
 void Boss::MoveEnnemies(SDL_Renderer* rendu,double secondes)
 {
-
-	MovementBossphase1(rendu,secondes);
+	MovementBoss(rendu,secondes);
 }
 

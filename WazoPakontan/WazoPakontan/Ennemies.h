@@ -38,6 +38,7 @@ class mob :public Ennemies
 {
 public:
 	mob(SDL_Renderer* rendu, float departX, float departY);
+	float courbe = SDL_rand(2.0f)+1.0f;
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 };
 
@@ -53,6 +54,9 @@ class mob3 :public Ennemies
 public:
 	mob3(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
+	void MoveMacaron(double secondes);
+	float max = 400.0f;
+	float stop = 800.0f + SDL_rand(max);
 };
 
 class Boss :public Ennemies
@@ -61,7 +65,7 @@ public:
 	Projectile projectile;
 	Boss(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;		
-	void MovementBossphase1(SDL_Renderer* rendu, double secondes);
+	void MovementBoss(SDL_Renderer* rendu, double secondes);
 	bool CheckCoords();
 	void UpdateBoss(SDL_Renderer* rendu);
 };

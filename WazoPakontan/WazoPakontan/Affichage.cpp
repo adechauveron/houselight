@@ -109,7 +109,7 @@ static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
     switch (type)
     {
     case MobType::Mob1:
-        ennemis.push_back(std::make_unique<mob>(rendu, departX, departY));
+        ennemis.push_back(std::make_unique<mob>(rendu, 1300, 0));
         break;
     case MobType::Mob2:
         ennemis.push_back(std::make_unique<mob2>(rendu, departX, departY));
@@ -118,7 +118,7 @@ static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
         ennemis.push_back(std::make_unique<mob3>(rendu, departX, departY));
         break;
     case MobType::Boss:
-        ennemis.push_back(std::make_unique<Boss>(rendu, 1000, 400));
+        ennemis.push_back(std::make_unique<Boss>(rendu, 1200, 400));
         break;
     }
 }
@@ -279,7 +279,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
                 joueur.SetLife((joueur.GetLife() - 1));
-                ennemi->SetLife(ennemi->GetLife()-5);
+                ennemi->SetLife(ennemi->GetLife() - 5);
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
                 TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
