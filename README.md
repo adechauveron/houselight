@@ -12,6 +12,7 @@ Assets :
 - Ennemis by Alexandre Roncin
 - Game Over screen by Alexandre Roncin
 - Victory screen by Alexandre Roncin
+- Font Grapesoda for HUD (https://www.dafont.com/fr/grapesoda-2.font?text=Score+%3A+1234567890)
 
 Librairies used:
 - SDL3_image (to use sprite and parallax)
