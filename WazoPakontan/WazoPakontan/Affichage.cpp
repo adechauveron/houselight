@@ -172,7 +172,7 @@ int gameLoopRender(SDL_Renderer* rendu)
     Uint64 precedent = SDL_GetTicksNS();
     int score = 0;
     int scoreAffiche = 0;
-    constexpr double delaiApparition = 2.0;
+    constexpr double delaiApparition = 1.6;
     double chronoApparition = 0;
     int numeroVague = 1;
     size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
@@ -282,6 +282,10 @@ int gameLoopRender(SDL_Renderer* rendu)
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
                 TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
+            }
+            if (ennemi->GetRect().x <= 0.0f)
+            {
+                joueur.SetLife((joueur.GetLife() - 1));
             }
         }
 

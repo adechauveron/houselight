@@ -19,6 +19,7 @@ void Boss::UpdateBoss(SDL_Renderer* rendu)
 {
 	SetTexture(rendu, "Enemy/boulangerMad.png");
 	vitesse = 150.0f;
+	delaiTir = 0.45f;
 }
 
 //temporaire sniff
