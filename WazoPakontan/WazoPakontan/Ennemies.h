@@ -55,8 +55,8 @@ public:
 	mob3(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 	void MoveMacaron(double secondes);
-	float max = 400.0f;
-	float stop = 800.0f + SDL_rand(max);
+	float max = 300.0f;
+	float stop = 1000.0f + SDL_rand(max);
 };
 
 class Boss :public Ennemies

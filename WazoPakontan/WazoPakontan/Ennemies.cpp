@@ -24,7 +24,7 @@ void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 	}
 	else if (phase == 2) {
 		SetTexture(rendu, "Enemy/boulangerMad.png");
-		vitesse = 150.0f;
+		vitesse = 200.0f;
 		delaiTir = 0.40f;
 	}
 	return;
@@ -71,7 +71,7 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	vitesse = 150.0f;
 	life = 1;
 	scoreEnnemis = 100;
-	delaiTir = 0.7f;
+	delaiTir = 0.65f;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
@@ -99,7 +99,7 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	vitesse = 250.0f;
 	scoreEnnemis = 25;
 	delaiTir = 2.5f;
-	life = 2;
+	life = 3;
 }
 void mob2::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
@@ -113,8 +113,8 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
-	delaiTir = 1.8f;
-	life = 5;
+	delaiTir = 1.7f;
+	life = 6;
 	scoreEnnemis = 50;
 	
 }
@@ -128,6 +128,7 @@ void mob3::MoveMacaron(double secondes)
 {
 	if (x <= stop)
 	{
+		delaiTir = 0.9;
 		return;
 	}
 	else
