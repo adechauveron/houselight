@@ -73,6 +73,8 @@ SDL_FRect Player::GetRect() const
 }
 
 
+
+
 //Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
 
 void Player::ShootPlayer()
