@@ -85,7 +85,7 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
         Uint8 r, g, b, a;
         SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
         SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        const SDL_FRect hitbox = joueur.GetHitbox();
+        const SDL_FRect hitbox = joueur.GetRect();
         SDL_RenderRect(rendu, &hitbox);
         SDL_SetRenderDrawColor(rendu, r, g, b, a);
     }
@@ -273,7 +273,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             TTF_SetTextString(texteScore, texte.c_str(), 0);
         }
         // Collision joueur <-> ennemis 
-        const SDL_FRect corpsJoueur = joueur.GetHitbox();
+        const SDL_FRect corpsJoueur = joueur.GetRect();
         for (const auto& ennemi : ennemis)
         {
             if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
