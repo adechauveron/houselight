@@ -1,5 +1,6 @@
 # WAZO PAKONTAN
 made by Alexandre de CHAUVERON and Alexandre RONCIN
+
 HOW TO PLAY :
 - Arrows to move the playable character
 - Press C to Shoot !
