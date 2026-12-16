@@ -9,7 +9,7 @@ HOW TO PLAY :
 Assets :
 - Pigeon (main character) (https://windmills-light.itch.io/pigeon-bird-fly) 
 - Background (https://bongseng.itch.io/parallax-city-paris)
-- Ennemis by Alexandre Roncin
+- Enemies by Alexandre Roncin
 - Game Over screen by Alexandre Roncin
 - Victory screen by Alexandre Roncin
 - Font Grapesoda for HUD (https://www.dafont.com/fr/grapesoda-2.font?text=Score+%3A+1234567890)
