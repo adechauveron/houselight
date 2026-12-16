@@ -279,13 +279,14 @@ int gameLoopRender(SDL_Renderer* rendu)
             if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
                 joueur.SetLife((joueur.GetLife() - 1));
+                ennemi->SetLife(ennemi->GetLife()-5);
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
                 TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
             }
             if (ennemi->GetRect().x <= 0.0f)
             {
-                joueur.SetLife((joueur.GetLife() - 1));
+                joueur.SetLife((joueur.GetLife() - 3));
             }
         }
 
