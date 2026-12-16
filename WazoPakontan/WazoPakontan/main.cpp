@@ -23,12 +23,16 @@ int main(int, char**) {
         return 1;
     }
     
-    const int resultat = gameLoopRender(rendu);
+    // Loop de gameloop
+    int intQuit;
+    do {
+        intQuit = gameLoopRender(rendu);
+    } while (intQuit == 2);
 
     
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);
     TTF_Quit();
     SDL_Quit();
-    return resultat;
+    return intQuit;
 }

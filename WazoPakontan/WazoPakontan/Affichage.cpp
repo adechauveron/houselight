@@ -134,7 +134,15 @@ static bool AfficherEcranFin(SDL_Renderer* rendu, const char* fichier, double du
         SDL_Event e;
         while (SDL_PollEvent(&e))
         {
-            if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat))
+            // 2 types de fermetures
+            // Quit vas fermer le jeu
+            // Key_Down le relancer
+            if (e.type == SDL_EVENT_QUIT)
+            {
+                SDL_DestroyTexture(texture);
+                return false;
+            }
+            if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat)
             {
                 SDL_DestroyTexture(texture);
                 return true;
@@ -203,6 +211,9 @@ int gameLoopRender(SDL_Renderer* rendu)
         SDL_Log("Impossible de charger la premiere vague");
         return 1;
     }
+    // Ligne pour relancer le jeu
+	// chaque valeur correspond a une façon de quitter le jeu : 0 = quitter, 1 = erreur, 2 = retour au menu
+    int intQuit = 1;
     for (;;) {
         // Events
         SDL_Event e;
@@ -300,9 +311,8 @@ int gameLoopRender(SDL_Renderer* rendu)
         {
             render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
             SDL_Log("Game over !");
-            AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png");
-            SDL_Delay(1500);                                // on laisse le temps de voir
-            return 0;
+            intQuit = AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png") ? 2 : 0;
+            break;
         }
 
         if (prochainMob == mobWave.size() && ennemis.empty())
@@ -311,10 +321,9 @@ int gameLoopRender(SDL_Renderer* rendu)
             if (!ChargerNiveau(++numeroVague))
             {
                 render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
-                SDL_Log("Victoire !"); // A changer pour le winscreen
-                AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png");
-                SDL_Delay(1500);
-                return 0;
+                SDL_Log("Victoire !");
+                intQuit = AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png") ? 2 : 0;
+                break;
             }
             const std::string texte = "Wave : " + std::to_string(numeroVague);
             TTF_SetTextString(texteWave, texte.c_str(), 0);
@@ -326,11 +335,12 @@ int gameLoopRender(SDL_Renderer* rendu)
         if (!render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave)) break;
         SDL_Delay(8);
     }
-    SDL_Log("Dessin : %s", SDL_GetError());
+    if (intQuit == 1) SDL_Log("Dessin : %s", SDL_GetError());
+    for (auto& plan : plans) SDL_DestroyTexture(plan.texture);
     TTF_DestroyText(texteScore);
     TTF_DestroyText(texteLife);
     TTF_DestroyText(texteWave);
     TTF_CloseFont(police);
     TTF_DestroyRendererTextEngine(moteurTexte);
-    return 1;
+    return intQuit;
 }
