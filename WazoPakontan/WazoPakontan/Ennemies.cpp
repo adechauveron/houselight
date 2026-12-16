@@ -6,6 +6,55 @@ void Ennemies::MoveStraightLine(double secondes)
 	y += static_cast<float>(directionY * vitesse * secondes);
 }
 
+bool Boss::CheckCoords()
+{
+	if (25.0f <=y && y<=750.0f)
+	{
+		return true;
+	}
+	return false;
+}
+
+void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
+{
+	if (phase == 1) {
+		SetTexture(rendu, "Enemy/boulangerMid.png");
+		vitesse = 115.0f;
+		delaiTir = 0.65f;
+	}
+	else if (phase == 2) {
+		SetTexture(rendu, "Enemy/boulangerMad.png");
+		vitesse = 200.0f;
+		delaiTir = 0.40f;
+	}
+	return;
+}
+
+//temporaire sniff
+void Boss::MovementBoss(SDL_Renderer* rendu,double secondes)
+{
+	if (life < 50) 
+	{
+		UpdateBoss(rendu, 1);
+	}
+
+	else if (life < 25)
+	{
+		UpdateBoss(rendu, 2);
+	}
+	float min = -10.0f;
+	float max = 10.0f;
+	if (Boss::CheckCoords())
+	{
+		directionY = min+SDL_rand(max -min +1.0f);
+		y += static_cast<float>(directionY * vitesse * secondes);
+	}
+	else
+	{
+		y = SDL_rand(600.0f - 100.0f + 1.0f);
+	}
+}
+
 Ennemies::Ennemies()
 {
 	std::cout << "Ennemies construite\n";
@@ -18,14 +67,27 @@ mob::mob(SDL_Renderer* rendu, float departX, float departY)
 	SetTexture(rendu, "Enemy/Bread.png");
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
-	directionY = 0.0f;
+	directionY = courbe;
 	vitesse = 150.0f;
+	life = 1;
+	scoreEnnemis = 100;
+	delaiTir = 0.65f;
 }
 
 //Utilise la fonction commune mais le dx et le dy seront random
-void mob::MoveEnnemies(double secondes)
+void mob::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
 	MoveStraightLine(secondes);
+}
+
+SDL_FRect Ennemies::GetRect() const
+{
+	constexpr float ratio = 0.7f;
+
+	float hitboxw = w * ratio;
+	float hitboxh = h * ratio;
+
+	return { x + (w - hitboxw) / 2.0f,y + (h - hitboxh) / 2.0f, hitboxw, hitboxh };
 }
 
 mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
@@ -34,9 +96,12 @@ mob2::mob2(SDL_Renderer* rendu, float departX, float departY)
 	SetPosition(departX, departY, tailleMob, tailleMob);
 	directionX = -1.0f;
 	directionY = 0.0f;
-	vitesse = 260.0f;
+	vitesse = 250.0f;
+	scoreEnnemis = 25;
+	delaiTir = 2.5f;
+	life = 3;
 }
-void mob2::MoveEnnemies(double secondes)
+void mob2::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
 	MoveStraightLine(secondes);
 }
@@ -48,12 +113,30 @@ mob3::mob3(SDL_Renderer* rendu, float departX, float departY)
 	directionX = -1.0f;
 	directionY = 0.0f;
 	vitesse = 50.0f;
+	delaiTir = 1.7f;
+	life = 6;
+	scoreEnnemis = 50;
+	
 }
 
-void mob3::MoveEnnemies(double secondes)
+void mob3::MoveEnnemies(SDL_Renderer* rendu, double secondes)
 {
-	MoveStraightLine(secondes);
+	MoveMacaron(secondes);
 }
+
+void mob3::MoveMacaron(double secondes)
+{
+	if (x <= stop)
+	{
+		delaiTir = 0.9;
+		return;
+	}
+	else
+	{
+		x += static_cast<float>(directionX * vitesse * secondes);
+	}
+}
+
 
 //Utilise la fonction commune
 
@@ -82,10 +165,29 @@ void Ennemies::UpdateEnnemies(Tirs& tirs,int& score)
 		if (baguette.actif && seRecouvrent(corps, baguette.rect))
 		{
 			life -= baguette.Damage();
-			score += 1;
+			if (life <= 0)
+			{
+				score += scoreEnnemis;
+			}
 			baguette.actif = false;   
 			break;
 		}
 	}
+}
+
+Boss::Boss(SDL_Renderer* rendu, float departX, float departY)
+{
+	life = 75;
+	SetTexture(rendu, "Enemy/boulanger.png");
+	scoreEnnemis = 1000;
+	vitesse = 75.0f;
+	delaiTir = 1.5f;
+	directionY = 1.0f;
+	SetPosition(departX, departY, tailleMob*2, tailleMob*2);
+}
+
+void Boss::MoveEnnemies(SDL_Renderer* rendu,double secondes)
+{
+	MovementBoss(rendu,secondes);
 }
 

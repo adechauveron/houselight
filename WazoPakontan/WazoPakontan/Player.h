@@ -24,7 +24,7 @@ public:
 	//Fonctions Utiles
 	void ChangeWeapon();
 	void MovePlayer(double secondes, int dx, int dy);
-	
+	SDL_FRect GetRect() const override;
 	//Tirs du joueurs
 	void ShootPlayer();
 	//POUR L'INSTANT UPDATE LES TIRS

@@ -5,7 +5,7 @@
 #include "Affichage.h"
 
 
-enum class MobType { Mob1, Mob2, Mob3 };
+enum class MobType { Mob1, Mob2, Mob3, Boss};
 
 // extern means it's defined somewhere else (level.cpp)
 extern std::vector<MobType> mobWave;

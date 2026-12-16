@@ -3,6 +3,7 @@
 Player::Player()
 {
 	SetPosition(60, 60, 60, 60);
+	life = 3;
 	std::cout << "Player construite\n";
 }
 
@@ -14,6 +15,7 @@ Player::~Player()
         IMG_FreeAnimation(vol); // Supprime l'animation de la memoire
     std::cout << "Player detruite\n";
 }
+
 bool Player::LoadAnimation(SDL_Renderer* rendu)
 {
     constexpr int nombreImages = 6;
@@ -79,6 +81,18 @@ void Player::MovePlayer(double secondes, int dx, int dy)
 {
 	Move(secondes, dx, dy);
 }
+
+SDL_FRect Player::GetRect() const
+{
+	constexpr float ratio = 0.4f; 
+
+    float hitboxw = w * ratio;
+    float hitboxh = h * ratio;
+
+    return { x + (w / 1.2f) - hitboxw,y + h - hitboxh*1.5f, hitboxw, hitboxh};
+}
+
+
 
 
 //Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
