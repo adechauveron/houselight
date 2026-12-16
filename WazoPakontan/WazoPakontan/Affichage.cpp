@@ -17,7 +17,7 @@ static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
 
-    return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
+    return SDL_RenderTexture(rendu, sprite, entity.GetSourceRect(), &destination);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
@@ -228,10 +228,10 @@ int gameLoopRender(SDL_Renderer* rendu)
             TTF_SetTextString(texteScore, texte.c_str(), 0);
         }
         // Collision joueur <-> ennemis 
-        const SDL_FRect corpsJoueur = joueur.GetRect();
+        const SDL_FRect corpsJoueur = joueur.GetHitbox();
         for (const auto& ennemi : ennemis)
         {
-            if (seRecouvrent(joueur.GetRect(), ennemi->GetRect()))
+            if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
             {
                 joueur.SetLife((joueur.GetLife() - 1));
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
