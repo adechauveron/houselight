@@ -89,7 +89,7 @@ SDL_FRect Player::GetRect() const
     float hitboxw = w * ratio;
     float hitboxh = h * ratio;
 
-    return { x + (w - hitboxw) / 2.0f,y + (h - hitboxh) / 2.0f, hitboxw, hitboxh };
+    return { x + (w / 1.2f) - hitboxw,y + h - hitboxh*1.5f, hitboxw, hitboxh};
 }
 
 

@@ -85,7 +85,7 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
         Uint8 r, g, b, a;
         SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
         SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        const SDL_FRect hitbox = joueur.GetHitbox();
+        const SDL_FRect hitbox = joueur.GetRect();
         SDL_RenderRect(rendu, &hitbox);
         SDL_SetRenderDrawColor(rendu, r, g, b, a);
     }
@@ -172,7 +172,7 @@ int gameLoopRender(SDL_Renderer* rendu)
     Uint64 precedent = SDL_GetTicksNS();
     int score = 0;
     int scoreAffiche = 0;
-    constexpr double delaiApparition = 2.0;
+    constexpr double delaiApparition = 1.6;
     double chronoApparition = 0;
     int numeroVague = 1;
     size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
@@ -273,7 +273,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             TTF_SetTextString(texteScore, texte.c_str(), 0);
         }
         // Collision joueur <-> ennemis 
-        const SDL_FRect corpsJoueur = joueur.GetHitbox();
+        const SDL_FRect corpsJoueur = joueur.GetRect();
         for (const auto& ennemi : ennemis)
         {
             if (seRecouvrent(corpsJoueur, ennemi->GetRect()))
@@ -282,6 +282,10 @@ int gameLoopRender(SDL_Renderer* rendu)
                 const std::string texte = "Life : " + std::to_string(joueur.GetLife());
                 TTF_SetTextString(texteLife, texte.c_str(), 0);
                 break;
+            }
+            if (ennemi->GetRect().x <= 0.0f)
+            {
+                joueur.SetLife((joueur.GetLife() - 1));
             }
         }
 
