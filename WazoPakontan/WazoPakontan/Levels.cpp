@@ -44,6 +44,7 @@ void Levels::NextLevel(std::string id, int current_level)
 }
 
 std::vector<MobType> mobWave;
+std::vector<float> mobDelais; // temps entre le spawn des mobs
 
 bool ChargerNiveau(int numero)
 {
@@ -56,6 +57,10 @@ bool ChargerNiveau(int numero)
 	}
 
 	std::vector<MobType> nouveaux_mobs;
+	std::vector<float> nouveaux_delais;
+	float delai = 1.6f; // attente avant le premier mob de la vague
+	bool mobAttendu = false; // vrai si un delai n'est pas encore suivi d'un mob
+
 	char c;
 
 	while (f >> c) {
@@ -78,8 +83,25 @@ bool ChargerNiveau(int numero)
 			std::cerr << "Erreur : caractere invalide '" << c << "' dans " << chemin << '\n';
 			return false;
 		}
+		nouveaux_delais.push_back(delai);
+		mobAttendu = false;
+		// Apres un mob : 3 chiffres = delai en centiemes de seconde (045 = 0.45s)
+		std::string chiffres;
+		while (chiffres.size() < 3 && f >> c) chiffres += c;
+		if (chiffres.empty()) break; // le dernier mob n'a pas besoin de delai
+		if (chiffres.size() != 3 || chiffres.find_first_not_of("0123456789") != std::string::npos) {
+			std::cerr << "Erreur : delai invalide '" << chiffres << "' dans " << chemin << '\n';
+			return false;
+		}
+		delai = std::stoi(chiffres) / 100.0f;
+		mobAttendu = true;
+	}
+	if (mobAttendu) {
+		std::cerr << "Erreur : " << chemin << " doit finir par un mob\n";
+		return false;
 	}
 
 	mobWave = nouveaux_mobs;
+	mobDelais = nouveaux_delais;
 	return true;
 }

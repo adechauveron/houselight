@@ -78,18 +78,6 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
-    // Purement pour debug, a retirer plus tards (ou pas si jamais on veut tweak le jeu)
-   // False pour le disable
-    constexpr bool AFFICHER_HITBOX = true;
-    if (AFFICHER_HITBOX) {
-        Uint8 r, g, b, a;
-        SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
-        SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
-        const SDL_FRect hitbox = joueur.GetRect();
-        SDL_RenderRect(rendu, &hitbox);
-        SDL_SetRenderDrawColor(rendu, r, g, b, a);
-    }
-
     // Score:
     if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
     //Life:
@@ -172,7 +160,6 @@ int gameLoopRender(SDL_Renderer* rendu)
     Uint64 precedent = SDL_GetTicksNS();
     int score = 0;
     int scoreAffiche = 0;
-    constexpr double delaiApparition = 1.6;
     double chronoApparition = 0;
     int numeroVague = 1;
     size_t prochainMob = 0; // c'est un int special qui peut pas etre negatif (vector.size return ce genre d'int)
@@ -249,7 +236,7 @@ int gameLoopRender(SDL_Renderer* rendu)
 
         //ADDED BY ALEX : ENNEMI SPAWN
         chronoApparition += secondes;
-        if (prochainMob < mobWave.size() && chronoApparition >= delaiApparition)
+        if (prochainMob < mobWave.size() && chronoApparition >= mobDelais[prochainMob])
         {
             chronoApparition = 0;
             EnnemiSpawn(rendu, ennemis, mobWave[prochainMob++]);
