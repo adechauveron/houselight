@@ -17,7 +17,7 @@ static bool dessinerEntity(SDL_Renderer* rendu, Entity& entity) {
     // RECTANGLE MOCHE
     if (!sprite) return SDL_RenderFillRect(rendu, &destination);
 
-    return SDL_RenderTexture(rendu, sprite, entity.GetSourceRect(), &destination);
+    return SDL_RenderTexture(rendu, sprite, nullptr, &destination);
 }
 
 bool loadFiles(SDL_Renderer* rendu, Calques& plans, Player& joueur) {
@@ -78,6 +78,18 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!dessinerEntity(rendu, joueur)) return false;
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
+    // Purement pour debug, a retirer plus tards (ou pas si jamais on veut tweak le jeu)
+   // False pour le disable
+    constexpr bool AFFICHER_HITBOX = true;
+    if (AFFICHER_HITBOX) {
+        Uint8 r, g, b, a;
+        SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
+        SDL_SetRenderDrawColor(rendu, 255, 0, 0, 255);
+        const SDL_FRect hitbox = joueur.GetHitbox();
+        SDL_RenderRect(rendu, &hitbox);
+        SDL_SetRenderDrawColor(rendu, r, g, b, a);
+    }
+
     // Score:
     if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
     //Life:
@@ -113,6 +125,39 @@ static void EnnemiSpawn(SDL_Renderer* rendu, Ennemis& ennemis, MobType type) {
 
 static bool ennemiARetirer(std::unique_ptr<Ennemies>& ennemi) {
     return ennemi->GetLife() <= 0;
+}
+
+static bool AfficherEcranFin(SDL_Renderer* rendu, const char* fichier, double duree = 10.0)
+{
+    const char* base = SDL_GetBasePath();
+    if (!base) { SDL_Log("Dossier du jeu : %s", SDL_GetError()); return false; }
+
+    const std::string chemin = std::string(base) + fichier;
+    SDL_Texture* texture = IMG_LoadTexture(rendu, chemin.c_str());
+    if (!texture) { SDL_Log("Chargement de %s : %s", chemin.c_str(), SDL_GetError()); return false; }
+
+    const SDL_FRect ecran{ 0.0f, 0.0f, static_cast<float>(largeur), static_cast<float>(hauteur) };
+    const Uint64 debut = SDL_GetTicksNS();
+    const Uint64 dureeNS = static_cast<Uint64>(duree * 1.0e9);
+    while (SDL_GetTicksNS() - debut < dureeNS)
+    {
+        SDL_Event e;
+        while (SDL_PollEvent(&e))
+        {
+            if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat))
+            {
+                SDL_DestroyTexture(texture);
+                return true;
+            }
+        }
+        SDL_SetRenderDrawColor(rendu, 0, 0, 0, 255);
+        SDL_RenderClear(rendu);
+        SDL_RenderTexture(rendu, texture, nullptr, &ecran);
+        SDL_RenderPresent(rendu);
+        SDL_Delay(16);
+    }
+    SDL_DestroyTexture(texture);
+    return true;
 }
 
 int gameLoopRender(SDL_Renderer* rendu)
@@ -258,6 +303,7 @@ int gameLoopRender(SDL_Renderer* rendu)
         {
             render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
             SDL_Log("Game over !");
+            AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png");
             SDL_Delay(1500);                                // on laisse le temps de voir
             return 0;
         }
@@ -269,8 +315,8 @@ int gameLoopRender(SDL_Renderer* rendu)
             {
                 render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore,texteLife);
                 SDL_Log("Victoire !"); // A changer pour le winscreen
+                AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png");
                 SDL_Delay(1500);
-                std::system("start \"\" \"C:\\Users\\adechauveron\\Documents\\GitHub\\houselight\\WazoPakontan\\WazoPakontan\\assets\\intro.mp4\"");
                 return 0;
             }
             prochainMob = 0;
