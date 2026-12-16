@@ -79,7 +79,7 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
     //Wave:
-    if (!TTF_DrawRendererText(texteWave, 350.0f, 10.0f)) return false;
+    if (!TTF_DrawRendererText(texteWave, 400.0f, 10.0f)) return false;
     // Score:
     if (!TTF_DrawRendererText(texteScore, 200.0f, 10.0f)) return false;
     //Life:
