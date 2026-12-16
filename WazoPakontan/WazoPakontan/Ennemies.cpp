@@ -33,7 +33,7 @@ void Boss::MovementBossphase1(SDL_Renderer* rendu,double secondes)
 	float max = 10.0f;
 	if (Boss::CheckCoords())
 	{
-		directionY = min+SDL_rand(max -min +1.0f);
+		directionY = min+SDL_rand(max - min +1.0f);
 		y += static_cast<float>(directionY * vitesse * secondes);
 	}
 	else

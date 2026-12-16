@@ -11,6 +11,9 @@
 using Calques = std::array<Calque, 16>;
 using Entities = std::vector<Entity>;
 
+// Debug
+bool AFFICHER_HITBOX = false;
+
 using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
 
 // Pas sur de cette fonction

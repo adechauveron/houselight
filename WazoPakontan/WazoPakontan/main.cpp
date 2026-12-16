@@ -24,7 +24,6 @@ int main(int, char**) {
     }
     
     const int resultat = gameLoopRender(rendu);
-
     
     SDL_DestroyRenderer(rendu); // Destructeur de textures
     SDL_DestroyWindow(fenetre);

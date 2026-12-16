@@ -79,8 +79,6 @@ bool render(SDL_Renderer* rendu, const Calques& plans, Player& joueur,
     if (!joueur.GetTirs().DessinerProjectile(rendu)) return false;
 
     // Purement pour debug, a retirer plus tards (ou pas si jamais on veut tweak le jeu)
-   // False pour le disable
-    constexpr bool AFFICHER_HITBOX = true;
     if (AFFICHER_HITBOX) {
         Uint8 r, g, b, a;
         SDL_GetRenderDrawColor(rendu, &r, &g, &b, &a);
@@ -191,10 +189,15 @@ int gameLoopRender(SDL_Renderer* rendu)
     //Les Textes qui apparaissent en gameplay
     TTF_Text* texteScore = TTF_CreateText(moteurTexte, police, "Score : 0", 0);
     if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
-    TTF_SetTextColor(texteScore, 255, 255, 255, 255);   
+    TTF_SetTextColor(texteScore, 255, 255, 255, 255);
+
     TTF_Text* texteLife = TTF_CreateText(moteurTexte, police, "Life : 3", 0);
     if (!texteLife) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
-    TTF_SetTextColor(texteLife, 255, 255, 255, 255);   
+    TTF_SetTextColor(texteLife, 255, 255, 255, 255);
+
+    TTF_Text* texteWave = TTF_CreateText(moteurTexte, police, "Wave : 0", 0);
+    if (!texteScore) { SDL_Log("Texte : %s", SDL_GetError()); return 1; }
+    TTF_SetTextColor(texteScore, 255, 255, 255, 255);
 
     if (!loadFiles(rendu, plans, joueur)) return 1;
     if (!tirsEnnemis.LoadSprite(rendu, "Enemy/Fireball.png")) return 1;
@@ -224,6 +227,11 @@ int gameLoopRender(SDL_Renderer* rendu)
                 if (choix != MenuActions::Play) return choix == MenuActions::Error ? 1 : 0;
                 //Pause
                 precedent = SDL_GetTicksNS();
+            }
+
+            if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_F3 && !e.key.repeat) {
+                if (AFFICHER_HITBOX) AFFICHER_HITBOX = false;
+                else AFFICHER_HITBOX = true;
             }
 
             //ADDED BY ALEX FOR SHOOTING
