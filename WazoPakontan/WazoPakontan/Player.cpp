@@ -2,7 +2,6 @@
 
 Player::Player()
 {
-	SetPosition(60, 60, 60, 60);
 	life = 3;
 	std::cout << "Player construite\n";
 }
@@ -69,12 +68,6 @@ SDL_Texture* Player::GetTexture() const
 {
     return texturesVol.empty() ? nullptr : texturesVol[imageActuelle];
 }
-
-//Déjà une arme ce sera bien
-void Player::ChangeWeapon()
-{
-}
-
 
 //Utilise la fonction commune mais le dx et le dy viennent des touches du clavier
 void Player::MovePlayer(double secondes, int dx, int dy)

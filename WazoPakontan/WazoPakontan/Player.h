@@ -1,12 +1,10 @@
 #pragma once
 #include "Entity.h"
-#include "Ennemies.h"
 #include "Projectile.h"
 
 class Player:public Entity
 {
 	Tirs tirs;
-	int score =0;
 
 	// Pour l'animation du joueur
 	IMG_Animation* vol = nullptr;
@@ -22,7 +20,6 @@ public:
 	bool LoadAnimation(SDL_Renderer* rendu);
 	SDL_Texture* GetTexture() const override;
 	//Fonctions Utiles
-	void ChangeWeapon();
 	void MovePlayer(double secondes, int dx, int dy);
 	SDL_FRect GetRect() const override;
 	//Tirs du joueurs
