@@ -7,7 +7,6 @@ class Player:public Entity
 	Tirs tirs;
 
 	// Pour l'animation du joueur
-	IMG_Animation* vol = nullptr;
 	std::vector<SDL_Texture*> texturesVol;
 	int imageActuelle = 0;
 	double chronoImage = 0; // temps entre les frames
