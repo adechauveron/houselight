@@ -61,7 +61,8 @@ public:
 
 class Boss :public Ennemies
 {
-	float chronoChangement = 0.0f; // temps restant avant le prochain "tirage" de direction
+	// temps restant avant le prochain "tirage" de direction
+	float chronoChangement = 0.0f;
 
 public:
 	Boss(SDL_Renderer* rendu, float departX, float departY);

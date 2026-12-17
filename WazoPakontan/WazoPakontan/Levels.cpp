@@ -1,6 +1,6 @@
 #include "Levels.h"
 
-std::vector<MobType> mobWave;
+std::vector<MobType> mobWave; // mobs de la wave
 std::vector<float> mobDelais; // temps entre le spawn des mobs
 
 bool ChargerNiveau(int numero)

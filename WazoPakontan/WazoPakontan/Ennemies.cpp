@@ -6,8 +6,6 @@ void Ennemies::MoveStraightLine(double secondes)
 	y += static_cast<float>(directionY * vitesse * secondes);
 }
 
-
-
 void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 {
 	if (phase == 1) {

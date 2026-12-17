@@ -68,11 +68,6 @@ SDL_FRect Player::GetRect() const
     return { x + (w / 1.2f) - hitboxw,y + h - hitboxh*1.5f, hitboxw, hitboxh};
 }
 
-
-
-
-//Utilise la fonction commune/ Cooldown ?/Touche d'activation ?
-
 void Player::ShootPlayer()
 {
 	tirs.Tirer(x + w, y + h / 2.0f);

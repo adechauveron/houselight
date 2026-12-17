@@ -16,8 +16,8 @@ struct Calque {
     double facteur = 0.0;
     SDL_Texture* texture = nullptr;
 };
-
-
+// Inline est utile si l'on utilise des fonctions/ variables frequemment
+// constexpr est un type special de const qui ont l'air plus optimisees pour la compilation
 inline constexpr int largeur = 1500;
 inline constexpr int hauteur = 800;
 

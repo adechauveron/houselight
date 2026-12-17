@@ -7,7 +7,6 @@
 #include "Levels.h"
 
 
-
 using Calques = std::array<Calque, 16>;
 
 using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
