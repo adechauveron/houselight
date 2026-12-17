@@ -136,7 +136,6 @@ copy /Y "C:\Dev\SDL3_ttf\lib\x64\SDL3_ttf.dll" "$(TargetDir)SDL3_ttf.dll"</Comma
     <ClCompile Include="Affichage.cpp" />
     <ClCompile Include="Ennemies.cpp" />
     <ClCompile Include="Entity.cpp" />
-    <ClCompile Include="Game.cpp" />
     <ClCompile Include="Levels.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Menus.cpp" />
@@ -148,7 +147,6 @@ copy /Y "C:\Dev\SDL3_ttf\lib\x64\SDL3_ttf.dll" "$(TargetDir)SDL3_ttf.dll"</Comma
     <ClInclude Include="Affichage.h" />
     <ClInclude Include="Ennemies.h" />
     <ClInclude Include="Entity.h" />
-    <ClInclude Include="Game.h" />
     <ClInclude Include="Levels.h" />
     <ClInclude Include="Menus.h" />
     <ClInclude Include="Player.h" />

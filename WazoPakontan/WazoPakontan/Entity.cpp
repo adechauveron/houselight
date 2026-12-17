@@ -11,11 +11,6 @@ int Entity::GetLife()
 	return life;
 }
 
-int Entity::GetDamage()
-{
-	return bullet.Damage();
-}
-
 float Entity::GetPosition(int index)
 {
 	float pos[4] = { x, y, w, h };
@@ -26,12 +21,6 @@ float Entity::GetPosition(int index)
 void Entity::SetLife(int health)
 {
 	life = health;
-}
-
-
-void Entity::SetDamage(int hurt)
-{
-	hurt = bullet.Damage();
 }
 
 void Entity::SetPosition(float coordx, float coordy, float coordw, float coordh)
@@ -59,48 +48,6 @@ void Entity::Move(double secondes, int dx, int dy)
 	x = std::clamp(x, 0.0f, largeur - w);
 	y = std::clamp(y, 0.0f, hauteur - h);
 }
-
-//Fonction de Tir Commun TEMPORAIRE
-void Entity::Shoot(Projectile& bullet)
-{
-	GetDamage();
-}
-
-
-//Peut être utilisé pour remove les ennemis de la map
-bool Entity::Kill()
-{
-	if (life <= 0)
-	{
-		alive = false;
-		return alive;
-	}
-	return alive;
-}
-
-static bool doesOverlap(SDL_FRect target)
-{
-	Entity entity;
-	return entity.GetPosition(0) + entity.GetPosition(2) > target.x
-		&& entity.GetPosition(0) < target.x + target.w
-		&& entity.GetPosition(1) + entity.GetPosition(3) > target.y
-		&& entity.GetPosition(1) < target.y + target.h;
-}
-
-bool Entity::Collision(Projectile& bullet, Entity& entity)
-{
-
-	if (doesOverlap(bullet.rect))
-	{
-		entity.life = 0;
-		return entity.Kill();
-	}
-	return false;
-}
-
-
-
-
 
 //Sprite
 SDL_Texture* Entity::SetTexture(SDL_Renderer* rendu, const char* fichier)
