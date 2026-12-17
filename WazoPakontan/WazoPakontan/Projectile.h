@@ -5,7 +5,6 @@ class Projectile
 {
 public:
 	int damage = 1;
-	Calque sprite;
 	SDL_FRect rect{ 0.0f, 0.0f, 48.0f, 30.0f };
 	float vitesse = 900.0f;
 	float direction = 1.0f;   // 1 = vers la droite, -1 = vers la gauche
