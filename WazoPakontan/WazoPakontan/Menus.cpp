@@ -17,9 +17,6 @@ static SDL_Texture* loadTexture(SDL_Renderer* rendu, const char* file) {
 	return texture;
 }
 
-Button::Button() {
-}
-
 Button::~Button() {
 	// We dont want to load unused assets
 	if (texture)
@@ -44,17 +41,14 @@ bool Button::Render(SDL_Renderer* rendu) {
 
 void Button::OnMouseEnter() {
 	isHovering = true;
-	return;
 }
 
 // EXTREMELY COMPLICATED FUNCTION, EVEN I DONT KNOW WHAT IT DOES
 void Button::OnMouseExit() {
 	isHovering = false;
-	return;
 }
 
 void Button::OnLeftClick() {
-	return;
 }
 
 void Button::HandleEvent(SDL_Event& e) {

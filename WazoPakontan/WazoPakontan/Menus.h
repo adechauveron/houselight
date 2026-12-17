@@ -6,7 +6,6 @@ enum class MenuActions { None, Play, Quit, Error };
 
 class Button {
 public:
-	Button();
 	virtual ~Button();
 
 	bool Render(SDL_Renderer* rendu);

@@ -9,7 +9,6 @@
 
 
 using Calques = std::array<Calque, 16>;
-using Entities = std::vector<Entity>;
 
 using Ennemis = std::vector<std::unique_ptr<Ennemies>>;
 
