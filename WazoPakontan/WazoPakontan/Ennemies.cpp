@@ -20,7 +20,6 @@ void Boss::UpdateBoss(SDL_Renderer* rendu, int phase)
 		vitesse = 200.0f;
 		delaiTir = 0.40f;
 	}
-	return;
 }
 
 void Boss::MovementBoss(SDL_Renderer * rendu, double secondes)

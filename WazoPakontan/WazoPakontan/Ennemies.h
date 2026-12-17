@@ -64,7 +64,6 @@ class Boss :public Ennemies
 	float chronoChangement = 0.0f; // temps restant avant le prochain "tirage" de direction
 
 public:
-	Projectile projectile;
 	Boss(SDL_Renderer* rendu, float departX, float departY);
 	virtual void MoveEnnemies(SDL_Renderer* rendu, double secondes) override;
 	void MovementBoss(SDL_Renderer* rendu, double secondes);
