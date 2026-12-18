@@ -139,9 +139,6 @@ static bool AfficherEcranFin(SDL_Renderer* rendu, const char* fichier)
 
     const SDL_FRect ecran{ 0.0f, 0.0f, static_cast<float>(largeur), static_cast<float>(hauteur) };
 
-    // Le temps de voir l'ecran de fin
-    SDL_Delay(2000);
-
     SDL_Event e;
     while (SDL_PollEvent(&e))
     {
@@ -325,6 +322,7 @@ int gameLoopRender(SDL_Renderer* rendu)
             render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
             SDL_Log("Game over !");
             intQuit = AfficherEcranFin(rendu, "assets/Menu/Gameoverwazo.png") ? 2 : 0;
+            SDL_Delay(2000);
             break;
         }
 
@@ -336,6 +334,7 @@ int gameLoopRender(SDL_Renderer* rendu)
                 render(rendu, plans, joueur, ennemis, tirsEnnemis, cameraX, texteScore, texteLife, texteWave);
                 SDL_Log("Victoire !");
                 intQuit = AfficherEcranFin(rendu, "assets/Menu/Youwinwazo.png") ? 2 : 0;
+				SDL_Delay(2000);
                 break;
             }
             const std::string texte = "Wave : " + std::to_string(numeroVague);
