@@ -15,7 +15,7 @@ bool ChargerNiveau(int numero)
 
 	std::vector<MobType> nouveaux_mobs;
 	std::vector<float> nouveaux_delais;
-	float delai = 1.6f; // attente avant le premier mob de la vague
+	float delai = 3.2f; // attente avant le premier mob de la vague
 	bool mobAttendu = false; // vrai si un delai n'est pas encore suivi d'un mob
 
 	char c;
